@@ -1,0 +1,338 @@
+{
+ "format": "ima-rpg-story",
+ "version": 1,
+ "id": "r_again_ask",
+ "kind": "random",
+ "where": "folk",
+ "era": "*",
+ "again": 120,
+ "trigger": {
+  "bondAny": {
+   "know": 25
+  }
+ },
+ "hook": "前に世話になった。……もう一度だけ、頼まれてくれないか",
+ "title": "二度目の頼み",
+ "cast": {
+  "here": {
+   "place": "here"
+  },
+  "who": {
+   "folk": "前に関わった人",
+   "prefer": "known"
+  },
+  "kin": {
+   "npc": "匿ってほしい身内",
+   "pick": [
+    {
+     "role": "弟",
+     "kin": "弟",
+     "why": "{office}の米を荷から抜いた"
+    },
+    {
+     "role": "甥",
+     "kin": "甥",
+     "why": "{soldier}と揉めて刃物を出した"
+    },
+    {
+     "role": "娘",
+     "kin": "娘",
+     "sex": "f",
+     "why": "人に言えぬ金を預かってしまった"
+    },
+    {
+     "role": "父",
+     "kin": "父",
+     "why": "年貢の帳を書き替えた"
+    }
+   ]
+  },
+  "far": {
+   "place": "near:here"
+  }
+ },
+ "start": "s1",
+ "scenes": {
+  "s1": {
+   "at": {
+    "place": "here",
+    "building": "house"
+   },
+   "goal": "{here}の{who}の家へ行く",
+   "speaker": "who",
+   "art": "backroom",
+   "text": [
+    "{who}は戸を開けるなり、通りの左右を見てから中へ入れた。前に会ったときより、ずいぶん老けて見える。",
+    "「前のことでは、世話になりました。……あれで済めばよかったのですが」",
+    "奥の土間に、{kin:role}が膝を抱えて座っている。{kin}という。「この子が、{kin:why}のです。{office}の手の者が、明日には来ます」"
+   ],
+   "choices": [
+    {
+     "label": "{kin}の話を先に聞く",
+     "next": "hear"
+    },
+    {
+     "label": "「{far}まで連れて行け」と言う",
+     "next": "take"
+    },
+    {
+     "label": "{office}に自分から届け出るよう説く",
+     "check": {
+      "skill": "speech",
+      "dc": 34,
+      "win": "turn_in",
+      "lose": "turn_ng"
+     },
+     "guide": "{who}は承知しないかもしれない"
+    },
+    {
+     "label": "断る",
+     "next": "end_refuse"
+    }
+   ]
+  },
+  "hear": {
+   "speaker": "kin",
+   "art": "backroom",
+   "text": [
+    "{kin}は顔を上げなかった。「逃げるつもりはありません。ただ、母が臥せっています。あと十日、ここに置いてほしいだけです」",
+    "{who}が口を挟んだ。「この子は嘘をつきません。……昔から、嘘をつけない子なのです」",
+    "それが本当かどうかを確かめる術は、こちらには無い。"
+   ],
+   "choices": [
+    {
+     "label": "{far}まで連れて行く",
+     "next": "take"
+    },
+    {
+     "label": "十日のあいだ、{who}の家に置くことを認め、黙っている",
+     "next": "end_hide"
+    },
+    {
+     "label": "{office}に自分から届け出るよう説く",
+     "check": {
+      "skill": "speech",
+      "dc": 30,
+      "win": "turn_in",
+      "lose": "turn_ng"
+     }
+    },
+    {
+     "label": "断る",
+     "next": "end_refuse"
+    }
+   ]
+  },
+  "take": {
+   "at": {
+    "place": "far"
+   },
+   "goal": "{kin}を連れて{far}へ",
+   "wait": {
+    "days": 3
+   },
+   "art": "road",
+   "text": [
+    "夜のうちに発った。{kin}は三日のあいだ、ほとんど口をきかなかった。",
+    "{far}の渡しの前で、{kin}はようやくこちらを見た。「あの人に、迷惑はかかりませんか」"
+   ],
+   "choices": [
+    {
+     "label": "「かからない。そのために連れてきた」",
+     "effects": [
+      {
+       "xp": "speech",
+       "n": 3
+      }
+     ],
+     "next": "end_took"
+    },
+    {
+     "label": "「かかる。だから、二度と戻るな」",
+     "effects": [
+      {
+       "xp": "speech",
+       "n": 2
+      }
+     ],
+     "next": "end_took_hard"
+    }
+   ]
+  },
+  "turn_in": {
+   "at": {
+    "place": "here",
+    "building": "office"
+   },
+   "goal": "{kin}と{office}へ行く",
+   "speaker": "who",
+   "art": "court",
+   "text": [
+    "{kin}は自分の足で{office}の門をくぐった。自訴した者は、追われて捕らえられた者より軽く裁かれる——という決まりが、この国にはある。",
+    "{kin}は笞と、半年の労役で済んだ。{who}は門の外で立ったまま、動かなかった。",
+    "「……あれでよかったのでしょうか」{who}は、こちらにではなく、自分に聞いていた。"
+   ],
+   "effects": [
+    {
+     "fame": 2
+    },
+    {
+     "money": 120
+    },
+    {
+     "xp": "speech",
+     "n": 5
+    },
+    {
+     "bond": "who",
+     "know": 10,
+     "respect": 14,
+     "like": -4,
+     "memo": "{kin:role}を自訴させた。正しいが、恨まれもした"
+    },
+    {
+     "note": "{who}の{kin:role}を{office}に自訴させた。"
+    }
+   ],
+   "end": "門の外で"
+  },
+  "turn_ng": {
+   "speaker": "who",
+   "art": "backroom",
+   "text": [
+    "「届け出ろ、と言うのですか」{who}の声が、初めて高くなった。「この子を、こちらから差し出せと」",
+    "戸の向こうで、犬が吠えた。{who}は口をつぐみ、それきり何も言わなかった。"
+   ],
+   "choices": [
+    {
+     "label": "{far}まで連れて行く",
+     "next": "take"
+    },
+    {
+     "label": "十日のあいだ置くことを認め、黙っている",
+     "next": "end_hide"
+    },
+    {
+     "label": "引き下がる",
+     "next": "end_refuse"
+    }
+   ]
+  },
+  "end_took": {
+   "text": [
+    "{kin}は渡しを越え、振り返らずに行った。ひと月後、{who}から短い文が届いた。「母は、持ち直しました」",
+    "それだけだった。それで足りた。"
+   ],
+   "effects": [
+    {
+     "fame": 2
+    },
+    {
+     "money": 80
+    },
+    {
+     "xp": "stealth",
+     "n": 4
+    },
+    {
+     "wanted": "here",
+     "n": 8
+    },
+    {
+     "bond": "who",
+     "know": 12,
+     "like": 20,
+     "debt": 25,
+     "memo": "{kin:role}を{far}まで逃がしてやった"
+    },
+    {
+     "note": "{who}の{kin:role}を{far}へ逃がした。"
+    }
+   ],
+   "end": "母は持ち直しました"
+  },
+  "end_took_hard": {
+   "text": [
+    "{kin}は頷いて、渡しを越えた。言ったとおり、二度と戻らなかった。",
+    "{who}はそれを知って、礼を言った。礼を言う声が、少し遠かった。"
+   ],
+   "effects": [
+    {
+     "fame": 1
+    },
+    {
+     "money": 120
+    },
+    {
+     "xp": "stealth",
+     "n": 4
+    },
+    {
+     "wanted": "here",
+     "n": 8
+    },
+    {
+     "bond": "who",
+     "know": 12,
+     "like": 8,
+     "debt": 20,
+     "memo": "{kin:role}を逃がしたが、縁を切らせた"
+    },
+    {
+     "note": "{who}の{kin:role}を{far}へ逃がし、二度と戻るなと言った。"
+    }
+   ],
+   "end": "二度と戻るな"
+  },
+  "end_hide": {
+   "text": [
+    "十日のあいだ、{office}の手の者は二度来た。二度とも、{who}は何も知らないと言い通した。",
+    "{kin}の母が死んだのは、十一日目の朝だった。{kin}は葬いを済ませてから、自分の足で{office}へ行った。",
+    "{who}は、こちらを責めなかった。責められたほうが、まだ楽だったかもしれない。"
+   ],
+   "effects": [
+    {
+     "fame": 1
+    },
+    {
+     "xp": "stealth",
+     "n": 3
+    },
+    {
+     "wanted": "here",
+     "n": 10
+    },
+    {
+     "bond": "who",
+     "know": 12,
+     "like": 16,
+     "debt": 18,
+     "memo": "{kin:role}を十日匿うのを黙って見ていた"
+    },
+    {
+     "note": "{who}の{kin:role}を十日のあいだ匿わせ、黙っていた。"
+    }
+   ],
+   "end": "十一日目の朝"
+  },
+  "end_refuse": {
+   "speaker": "who",
+   "text": [
+    "{who}は、少しのあいだ黙っていた。それから、戸を開けた。「そうですか。……忘れてください」",
+    "通りに出ると、戸の閉まる音がした。閂をかける音は、しなかった。"
+   ],
+   "effects": [
+    {
+     "bond": "who",
+     "know": 6,
+     "like": -14,
+     "memo": "重い頼みを断った"
+    },
+    {
+     "note": "{who}の二度目の頼みを断った。"
+    }
+   ],
+   "end": "忘れてください"
+  }
+ }
+}

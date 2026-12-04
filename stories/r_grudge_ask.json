@@ -1,0 +1,423 @@
+{
+ "format": "ima-rpg-story",
+ "version": 1,
+ "id": "r_grudge_ask",
+ "kind": "random",
+ "where": "folk",
+ "era": "*",
+ "again": 150,
+ "trigger": {
+  "bondAny": {
+   "grudge": 30
+  }
+ },
+ "hook": "あんたに頼むくらいなら、と思った。……思ったが、ほかにいない",
+ "title": "頭を下げぬ人",
+ "cast": {
+  "here": {
+   "place": "here"
+  },
+  "who": {
+   "folk": "こちらを恨んでいる人",
+   "prefer": "grudge"
+  },
+  "third": {
+   "folk": "貸した相手",
+   "tags": [
+    "商",
+    "官",
+    "無頼"
+   ]
+  }
+ },
+ "start": "s1",
+ "scenes": {
+  "s1": {
+   "at": {
+    "place": "here"
+   },
+   "speaker": "who",
+   "art": "tale",
+   "text": [
+    "呼び止めた{who}は、三歩手前で止まった。それ以上は近づかない。",
+    "「借りを作りたくはない。だから、先に言っておく。これは頼みではない。取り引きだ」",
+    "話はこうだった。{who}は{third}に銭を貸し、証文を取らなかった。{third}は借りた覚えが無いと言う。{who}には、言い分を通す術が無い。"
+   ],
+   "choices": [
+    {
+     "label": "「なぜ私に」と聞く",
+     "next": "why"
+    },
+    {
+     "label": "{third}に掛け合いに行く",
+     "next": "press"
+    },
+    {
+     "label": "「取り引きなら、こちらの取り分は」と聞く",
+     "next": "deal"
+    },
+    {
+     "label": "断る",
+     "next": "end_refuse"
+    }
+   ]
+  },
+  "why": {
+   "speaker": "who",
+   "art": "tale",
+   "text": [
+    "{who}は、初めてこちらの目を見た。",
+    "「{third}が怖がるのは、顔の売れた者だけだ。この町で、それはあんたしかいない」",
+    "「言っておくが、前のことを水に流したわけではない。あれはあれ、これはこれだ」"
+   ],
+   "choices": [
+    {
+     "label": "{third}に掛け合いに行く",
+     "next": "press"
+    },
+    {
+     "label": "「前のこと」を先に片づけようと言う",
+     "check": {
+      "skill": "speech",
+      "dc": 40,
+      "win": "clear",
+      "lose": "clear_ng"
+     },
+     "guide": "取り合わないかもしれない"
+    },
+    {
+     "label": "断る",
+     "next": "end_refuse"
+    }
+   ]
+  },
+  "deal": {
+   "speaker": "who",
+   "art": "trade",
+   "text": [
+    "「半分だ」{who}は即座に言った。「半分やる。それで貸し借りは無しだ」",
+    "半分という言葉を、{who}は噛むように言った。惜しいのではない。**貸しにしたくない**のだ。"
+   ],
+   "choices": [
+    {
+     "label": "「半分でいい」と受ける",
+     "effects": [
+      {
+       "flag": "ga_half"
+      }
+     ],
+     "next": "press"
+    },
+    {
+     "label": "「要らない。取り戻せたら、それはあんたの銭だ」",
+     "effects": [
+      {
+       "flag": "ga_none"
+      }
+     ],
+     "next": "press"
+    },
+    {
+     "label": "断る",
+     "next": "end_refuse"
+    }
+   ]
+  },
+  "press": {
+   "at": {
+    "place": "here",
+    "building": "market"
+   },
+   "goal": "{here}の{market}で{third}に掛け合う",
+   "speaker": "third",
+   "art": "trade",
+   "text": [
+    "{third}は帳面から顔を上げもしなかった。「借りた覚えはありませんな。証文がおありですか」",
+    "店の奥に、薪が積んである。春に買うには多すぎる薪だ。{who}が言っていた——貸した銭は、薪の仕入れに消えたと。"
+   ],
+   "choices": [
+    {
+     "label": "薪の山を指して、仕入れの出所を問う",
+     "check": {
+      "skill": "trade",
+      "dc": 36,
+      "win": "got",
+      "lose": "press_ng"
+     }
+    },
+    {
+     "label": "名を出して、穏やかに退路を示す",
+     "check": {
+      "skill": "speech",
+      "dc": 38,
+      "win": "got",
+      "lose": "press_ng"
+     },
+     "guide": "名声が高いほど通る"
+    },
+    {
+     "label": "帳面を見せろと凄む",
+     "check": {
+      "skill": "blade",
+      "dc": 42,
+      "win": "got_hard",
+      "lose": "press_ng"
+     },
+     "guide": "{office}の耳に入れば、こちらが咎められる"
+    },
+    {
+     "label": "ここで引く",
+     "next": "end_refuse"
+    }
+   ]
+  },
+  "press_ng": {
+   "speaker": "third",
+   "art": "trade",
+   "text": [
+    "{third}は、今度ははっきりと笑った。「お引き取りを。帳面は、お上のもの以外にはお見せしません」",
+    "店を出ると、{who}が通りの向かいに立っていた。何も言わずに、背を向けて行った。"
+   ],
+   "effects": [
+    {
+     "bond": "who",
+     "know": 6,
+     "grudge": 6,
+     "memo": "取り戻せなかった"
+    },
+    {
+     "bond": "third",
+     "know": 8,
+     "grudge": 10,
+     "memo": "貸し金のことで掛け合った"
+    },
+    {
+     "note": "{who}の貸した銭を、{third}から取り戻せなかった。"
+    }
+   ],
+   "end": "帳面は見せません"
+  },
+  "got": {
+   "speaker": "third",
+   "art": "trade",
+   "text": [
+    "{third}の指が止まった。「……いくらと、あの者は言っていますか」",
+    "銭は、その場で出てきた。証文の無い借りが返るとき、金はいつも、思ったより早く出てくる。"
+   ],
+   "goto": [
+    {
+     "if": {
+      "flag": "ga_half"
+     },
+     "next": "end_half"
+    },
+    {
+     "if": {
+      "flag": "ga_none"
+     },
+     "next": "end_none"
+    }
+   ],
+   "next": "end_plain"
+  },
+  "got_hard": {
+   "speaker": "third",
+   "art": "trade",
+   "text": [
+    "帳面は開かれた。銭も出た。{third}は震える手で数え、最後まで目を合わせなかった。",
+    "その日のうちに、{market}には話が広まった。広まり方は、こちらに都合のよいものではなかった。"
+   ],
+   "effects": [
+    {
+     "fame": 1
+    },
+    {
+     "wanted": "here",
+     "n": 10
+    },
+    {
+     "bond": "third",
+     "know": 10,
+     "grudge": 22,
+     "memo": "店で凄まれて銭を出した"
+    }
+   ],
+   "goto": [
+    {
+     "if": {
+      "flag": "ga_half"
+     },
+     "next": "end_half"
+    },
+    {
+     "if": {
+      "flag": "ga_none"
+     },
+     "next": "end_none"
+    }
+   ],
+   "next": "end_plain"
+  },
+  "clear": {
+   "speaker": "who",
+   "art": "tale",
+   "text": [
+    "{who}は長いこと黙っていた。それから、思い出したくもないという顔で、前のことを一から話した。",
+    "話は、こちらが覚えていたものとは少し違っていた。どちらが正しいのかは、もう分からない。それでも、話は終わった。",
+    "「……銭の件は、まだ頼む」{who}は言った。今度は、頼みという言葉を使った。"
+   ],
+   "effects": [
+    {
+     "fame": 1
+    },
+    {
+     "xp": "speech",
+     "n": 6
+    },
+    {
+     "bond": "who",
+     "know": 14,
+     "grudge": -22,
+     "like": 8,
+     "memo": "前のことを話し合って、わだかまりが解けた"
+    }
+   ],
+   "choices": [
+    {
+     "label": "{third}に掛け合いに行く",
+     "effects": [
+      {
+       "flag": "ga_none"
+      }
+     ],
+     "next": "press"
+    }
+   ]
+  },
+  "clear_ng": {
+   "speaker": "who",
+   "art": "tale",
+   "text": [
+    "「その話はしない」{who}は遮った。「銭の話をしているんだ」"
+   ],
+   "choices": [
+    {
+     "label": "{third}に掛け合いに行く",
+     "next": "press"
+    },
+    {
+     "label": "断る",
+     "next": "end_refuse"
+    }
+   ]
+  },
+  "end_half": {
+   "speaker": "who",
+   "text": [
+    "{who}は半分を数えて渡し、残りを懐に入れた。「これで貸し借りは無しだ」",
+    "言いながら、{who}は少しだけ頭を下げた。下げたことに、たぶん自分で気づいていない。"
+   ],
+   "effects": [
+    {
+     "money": 150
+    },
+    {
+     "fame": 2
+    },
+    {
+     "xp": "trade",
+     "n": 4
+    },
+    {
+     "bond": "who",
+     "know": 12,
+     "grudge": -18,
+     "respect": 12,
+     "memo": "貸した銭を取り戻してやり、半分を受け取った"
+    },
+    {
+     "note": "{who}の貸した銭を{third}から取り戻し、半分を受け取った。"
+    }
+   ],
+   "end": "貸し借りは無し"
+  },
+  "end_none": {
+   "speaker": "who",
+   "text": [
+    "銭をそのまま渡すと、{who}は受け取らずに、しばらく手の中を見ていた。",
+    "「……なぜだ」",
+    "答えずに背を向けた。追ってくる足音は、しなかった。ひと月後、{who}は人づてに、一言だけよこした。「借りにしておく」"
+   ],
+   "effects": [
+    {
+     "fame": 3
+    },
+    {
+     "xp": "speech",
+     "n": 5
+    },
+    {
+     "bond": "who",
+     "know": 14,
+     "grudge": -30,
+     "respect": 20,
+     "debt": 20,
+     "memo": "貸した銭を取り戻し、一文も取らなかった"
+    },
+    {
+     "note": "{who}の貸した銭を取り戻し、受け取らなかった。"
+    }
+   ],
+   "end": "借りにしておく"
+  },
+  "end_plain": {
+   "speaker": "who",
+   "text": [
+    "銭は{who}の手に戻った。{who}は数え、頷き、礼も言わずに行った。",
+    "それでいい、という顔だった。こちらも、それでよかった。"
+   ],
+   "effects": [
+    {
+     "money": 100
+    },
+    {
+     "fame": 1
+    },
+    {
+     "xp": "trade",
+     "n": 3
+    },
+    {
+     "bond": "who",
+     "know": 10,
+     "grudge": -12,
+     "respect": 8,
+     "memo": "貸した銭を取り戻してやった"
+    },
+    {
+     "note": "{who}の貸した銭を{third}から取り戻した。"
+    }
+   ],
+   "end": "礼も言わずに"
+  },
+  "end_refuse": {
+   "speaker": "who",
+   "text": [
+    "{who}は、驚かなかった。「そうか」とだけ言った。",
+    "驚かれなかったことのほうが、断ったことより後に残った。"
+   ],
+   "effects": [
+    {
+     "bond": "who",
+     "know": 4,
+     "grudge": 10,
+     "memo": "どうしようもないときに頼って、断られた"
+    },
+    {
+     "note": "{who}の頼みを断った。"
+    }
+   ],
+   "end": "そうか"
+  }
+ }
+}
