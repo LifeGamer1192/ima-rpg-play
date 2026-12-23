@@ -1,0 +1,770 @@
+{
+ "format": "ima-rpg-story",
+ "version": 1,
+ "id": "sg_h_nobuyasu",
+ "kind": "history",
+ "title": "十二箇条",
+ "lore": {
+  "title": "十二箇条（三河物語・松平記ほか）",
+  "text": [
+   "天正七年（1579年）、徳川家康は正室の築山殿を殺させ、嫡男の信康を二俣城で切腹させた。",
+   "信長が十二箇条の罪を並べ、使いに立った酒井忠次がそれを否まなかった——と三河物語は伝えるが、徳川家中の内輪もめだったという説もあり、本当の理由は今もはっきりしない。",
+   "家の跡取りを家の都合で殺す。戦国の家とは、そういう形をしていた。"
+  ]
+ },
+ "era": "sengoku",
+ "event": "nobuyasu",
+ "lead": 10,
+ "before": [
+  "s1",
+  "s2okazaki",
+  "s2hamamatsu",
+  "s3",
+  "s3letter",
+  "s3ng",
+  "s3to",
+  "s4",
+  "s4defend",
+  "s4ng",
+  "s5",
+  "s5flee",
+  "s5ng",
+  "s6"
+ ],
+ "onFired": "late",
+ "cast": {
+  "okazaki": {
+   "scnPlace": "okazaki"
+  },
+  "hamamatsu": {
+   "scnPlace": "hikuma"
+  },
+  "tokugawa": {
+   "scnRealm": "tokugawa"
+  },
+  "oda": {
+   "scnRealm": "oda"
+  },
+  "takeda": {
+   "scnRealm": "takeda"
+  },
+  "ieyasu": {
+   "person": "ruler:tokugawa"
+  },
+  "nobunaga": {
+   "person": "ruler:oda"
+  },
+  "tadatsugu": {
+   "scnPerson": "酒井忠次"
+  },
+  "tsukiyama": {
+   "scnPerson": "築山殿"
+  },
+  "hanzo": {
+   "scnPerson": "服部半蔵"
+  },
+  "nyobo": {
+   "npc": "岡崎の奥の女房",
+   "sex": "f"
+  },
+  "samurai": {
+   "npc": "岡崎衆の若侍",
+   "sex": "m"
+  }
+ },
+ "start": "s1",
+ "scenes": {
+  "s1": {
+   "at": {
+    "place": "okazaki",
+    "building": "inn"
+   },
+   "goal": "{okazaki}の旅籠で城下の噂を聞く",
+   "speaker": "samurai",
+   "art": "inn",
+   "text": [
+    "{okazaki}の旅籠には、妙に張り詰めた気配があった。{samurai}が声を落とす。「若殿——信康様が岡崎、殿が浜松。同じ家で城が二つあれば、家来も二つに分かれる。それだけのことよ。……それだけで済めばな」",
+    "「奥の御台様が武田に文を送ったとか、若殿が家来を手討ちにしたとか、聞かぬ日がない。噂の出所は岡崎ではない。浜松だ」",
+    "「岡崎の奥向きは女房衆を欲しがっておる。浜松の番所は、安土への使いの供を探しておる。どちらに出入りする気だ」"
+   ],
+   "choices": [
+    {
+     "label": "{okazaki}の奥向きに出入りする口を探す",
+     "effects": [
+      {
+       "flag": "h_nb_okazaki"
+      },
+      {
+       "note": "岡崎城の奥向きに出入りするようになった。"
+      }
+     ],
+     "next": "s2okazaki"
+    },
+    {
+     "label": "{hamamatsu}へ行き、安土への使いの供に加わる",
+     "effects": [
+      {
+       "flag": "h_nb_hamamatsu"
+      },
+      {
+       "note": "浜松で、安土への使いの供に加わった。"
+      }
+     ],
+     "next": "s2hamamatsu"
+    }
+   ]
+  },
+  "s2okazaki": {
+   "at": {
+    "place": "okazaki",
+    "building": "palace"
+   },
+   "goal": "{okazaki}の城で奥向きの女房に会う",
+   "speaker": "nyobo",
+   "art": "court",
+   "text": [
+    "岡崎の城の奥は静かだった。静かすぎた。廊下で人とすれ違っても、誰も顔を上げない。",
+    "{nyobo}が{player}を物陰に引き入れた。「御台様——{tsukiyama}様は、もう半年もこの奥から出ておられぬ。お疑いがかかっておるのだ。武田と通じたと。……文を書かれたのは本当だ。だが、あれは武田への文ではない」",
+    "「書いたものが、書いた意味のまま読まれるとはかぎらぬ。それが奥というところよ」"
+   ],
+   "next": "s3"
+  },
+  "s2hamamatsu": {
+   "at": {
+    "place": "hamamatsu",
+    "building": "barracks"
+   },
+   "goal": "{hamamatsu}の番所で{tadatsugu}の供に加わる",
+   "speaker": "tadatsugu",
+   "art": "court",
+   "text": [
+    "浜松の番所で、{tadatsugu}は旅支度をしていた。徳川の筆頭家老、三河以来の古株である。その顔には、旅の疲れとは違う重さがあった。",
+    "「安土へ参る。{nobunaga}様が若殿のことで十二箇条お尋ねになるという。……尋ねるのではない。並べるのだ。並べた罪に、わしが一つずつ答える」",
+    "「{ieyasu}様は何も仰せにならぬ。何も仰せにならぬということが、答えだ。お主は荷を運べ。耳は塞いでおけ」"
+   ],
+   "next": "s3"
+  },
+  "s3": {
+   "at": {
+    "place": "okazaki",
+    "building": "market"
+   },
+   "goal": "{okazaki}の町で、噂の出所をたどる",
+   "speaker": "hanzo",
+   "art": "backroom",
+   "text": [
+    "岡崎の町はずれ、荷揚げ場の裏で、{player}は顔を布で隠した男に声をかけられた。{hanzo}——浜松の目付だという。",
+    "「お主、両方の城に出入りしておるな。ならば分かろう。この家は、今ひとつの家ではない。岡崎衆は若殿を立て、浜松衆は殿を立てる。どちらかが折れねば、家ごと割れる」",
+    "「御台様の文は、わしも写しを見た。宛先は甲斐の医者だ。病の薬を頼む文よ。……だが、甲斐へ行く文は、甲斐の文になる。誰かがそう読ませたがっておる」"
+   ],
+   "choices": [
+    {
+     "label": "{hanzo}に食い下がり、文の写しを手に入れる",
+     "check": {
+      "skill": "speech",
+      "dc": 30,
+      "win": "s3letter",
+      "lose": "s3ng"
+     }
+    },
+    {
+     "label": "荷揚げ場の書役を抱き込んで、文の控えを探す",
+     "check": {
+      "skill": "stealth",
+      "dc": 32,
+      "win": "s3letter",
+      "lose": "s3ng"
+     }
+    },
+    {
+     "label": "聞かなかったことにする",
+     "next": "s3ng"
+    }
+   ]
+  },
+  "s3letter": {
+   "text": [
+    "{player}は写しを手に入れた。墨の薄い、女の手である。甲斐の医者の名と、咳の薬の名と、代金の算用。そこに、家を売る言葉は一つもない。",
+    "写しの末に、別の手で添え書きがあった。「甲斐へ通ず」。筆の太さが違う。後から書き足されたものだ。"
+   ],
+   "effects": [
+    {
+     "flag": "h_nb_letter"
+    },
+    {
+     "xp": "letters",
+     "n": 3
+    },
+    {
+     "note": "{tsukiyama}の文の写しを手に入れた。甲斐の医者への薬の注文に、後から添え書きが足されていた。"
+    }
+   ],
+   "next": "s3to"
+  },
+  "s3ng": {
+   "speaker": "hanzo",
+   "text": [
+    "{hanzo}は闇に溶けるように去った。「知らぬほうが長生きする家もある」"
+   ],
+   "next": "s3to"
+  },
+  "s3to": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "flag": "h_nb_hamamatsu"
+     },
+     "next": "s4"
+    },
+    {
+     "next": "s5"
+    }
+   ]
+  },
+  "s4": {
+   "at": {
+    "place": "hamamatsu",
+    "building": "palace"
+   },
+   "goal": "安土へ発つ前に、{tadatsugu}に申し上げる",
+   "speaker": "tadatsugu",
+   "art": "court",
+   "text": [
+    "出立の前夜、{tadatsugu}は一人で膳に向かっていた。箸はほとんど動いていない。",
+    "「十二箇条のうち、十は噂だ。残る二つは本当だ。若殿は短気で、人を斬った。それは隠せぬ」{tadatsugu}は盃を置いた。「だが、十の噂に本当の二つを混ぜれば、十二箇条ぜんぶが本当に見える。……わしは、どう答えればよい」"
+   ],
+   "choices": [
+    {
+     "label": "何も申し上げず、荷を運ぶ",
+     "next": "s6"
+    },
+    {
+     "label": "文の写しを差し出し、添え書きの筆が違うことを示して、十二箇条を一つずつ崩すよう説く",
+     "if": {
+      "flag": "h_nb_letter"
+     },
+     "turn": true,
+     "guide": "噂と本当を分ければ、若殿は死なずに済む",
+     "check": {
+      "skill": "letters",
+      "dc": 36,
+      "win": "s4defend",
+      "lose": "s4ng"
+     }
+    },
+    {
+     "label": "岡崎衆と浜松衆の争いこそ根だと申し上げ、若殿を遠国へ移す案を進める",
+     "turn": true,
+     "guide": "家が割れぬなら、殺す理由も消える",
+     "check": {
+      "skill": "speech",
+      "dc": 38,
+      "win": "s4defend",
+      "lose": "s4ng"
+     }
+    }
+   ]
+  },
+  "s4defend": {
+   "speaker": "tadatsugu",
+   "art": "court",
+   "text": [
+    "安土の広間で、{nobunaga}は十二箇条を一つずつ読み上げた。読み終えるごとに、{tadatsugu}は平伏したまま答えた。「それは噂にござる」「それは人違いにござる」「それは——若殿の過ちにござる。罰はお受けいたす」",
+    "{player}が差し出した写しが回され、添え書きの筆の太さが見比べられた。広間がざわめいた。",
+    "{nobunaga}はしばらく黙り、やがて扇で膝を打った。「筆が違うな。……家の内輪を、人の家の罪にするな。若造は遠くへやれ。目の届かぬところへな」"
+   ],
+   "effects": [
+    {
+     "flag": "h_nb_defend"
+    },
+    {
+     "fame": 8
+    },
+    {
+     "favor": 10
+    },
+    {
+     "rep": "tokugawa",
+     "n": 12
+    },
+    {
+     "xp": "letters",
+     "n": 3
+    },
+    {
+     "note": "安土で十二箇条を一つずつ崩し、若殿を死なせずに済ませた。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s4ng": {
+   "speaker": "tadatsugu",
+   "text": [
+    "{tadatsugu}は首を振った。「申し開きをすれば、殿が信長様に逆らうことになる。家が潰れる。……わしは、否まぬ」",
+    "翌朝、使いの列は静かに安土へ発った。"
+   ],
+   "next": "s6"
+  },
+  "s5": {
+   "at": {
+    "place": "okazaki",
+    "building": "palace"
+   },
+   "goal": "{okazaki}の奥で、{tsukiyama}の身の振り方を談じる",
+   "speaker": "nyobo",
+   "art": "court",
+   "text": [
+    "{nyobo}は震えていた。「浜松から人が参ります。御台様を佐鳴の湖のほとりへお連れする、と。……連れていって、戻ってきた者はおりませぬ」",
+    "奥の一間で、{tsukiyama}は背を伸ばして座っていた。痩せた手で、数珠を繰っている。「わらわの命で家が収まるなら、安いものじゃ。……ただ、信康は違う。あの子は、まだ何も分かっておらぬ」"
+   ],
+   "choices": [
+    {
+     "label": "手を出さず、奥を去る",
+     "next": "s6"
+    },
+    {
+     "label": "夜のうちに御台様を尼寺へ逃がす",
+     "turn": true,
+     "guide": "死んだことにして生かす",
+     "check": {
+      "skill": "stealth",
+      "dc": 38,
+      "win": "s5flee",
+      "lose": "s5ng"
+     }
+    },
+    {
+     "label": "文の写しを岡崎衆の重臣に回し、疑いの根を断つ",
+     "if": {
+      "flag": "h_nb_letter"
+     },
+     "turn": true,
+     "guide": "疑いが消えれば、湖へ連れていく理由も消える",
+     "check": {
+      "skill": "speech",
+      "dc": 34,
+      "win": "s5flee",
+      "lose": "s5ng"
+     }
+    }
+   ]
+  },
+  "s5flee": {
+   "speaker": "tsukiyama",
+   "art": "court",
+   "text": [
+    "雨の夜だった。{player}は裏の塀の破れから、頭を丸めた小柄な女人を外へ出した。{nyobo}が身代わりの小袖を奥に残し、灯を落とした。",
+    "三河の山の尼寺に入った女人は、名を変えた。「わらわはもう死んだ者じゃ」と、別れぎわに{tsukiyama}は言った。「死んだ者は、家の邪魔をせぬ。……信康に、母は怒っておらぬと伝えてたも」",
+    "湖のほとりへ向かった浜松の使いは、空の輿を持ち帰った。誰も、何も言わなかった。"
+   ],
+   "effects": [
+    {
+     "flag": "h_nb_flee"
+    },
+    {
+     "fame": 6
+    },
+    {
+     "rep": "tokugawa",
+     "n": -5
+    },
+    {
+     "xp": "stealth",
+     "n": 3
+    },
+    {
+     "note": "{tsukiyama}を尼寺へ逃がし、死んだことにした。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s5ng": {
+   "text": [
+    "塀の外に、すでに人が立っていた。提灯も持たず、声も立てず。{player}は引き返すほかなかった。奥の灯は、朝まで消えなかった。"
+   ],
+   "effects": [
+    {
+     "hp": -8
+    }
+   ],
+   "next": "s6"
+  },
+  "s6": {
+   "at": {
+    "place": "okazaki"
+   },
+   "goal": "{okazaki}で沙汰を待つ",
+   "wait": {
+    "days": 6
+   },
+   "speaker": "samurai",
+   "art": "court",
+   "text": [
+    "九月の岡崎は、戸を閉めたように静かだった。{samurai}が門のそばでつぶやいた。「若殿が、城から出された。二俣へ移られたそうだ。……二俣には、何もない」"
+   ],
+   "next": "aftergo"
+  },
+  "aftergo": {
+   "at": {
+    "place": "okazaki"
+   },
+   "goal": "徳川の家の沙汰を見届ける",
+   "wait": {
+    "settled": "nobuyasu"
+   },
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "nb_defend"
+     },
+     "next": "defend"
+    },
+    {
+     "if": {
+      "branch": "nb_flee"
+     },
+     "next": "flee"
+    },
+    {
+     "next": "s7"
+    }
+   ]
+  },
+  "defend": {
+   "speaker": "tadatsugu",
+   "art": "court",
+   "text": [
+    "沙汰は、死ではなかった。信康は家督を外され、遠江の端の小さな城に移された。岡崎衆の何人かが腹を切り、何人かが国を出た。家は割れずに、片方が削られた。",
+    "{tadatsugu}は年を取ったように見えた。「十二箇条に一つずつ答えるのは、殿に逆らうより恐ろしかった。……だが、跡取りを殺した家は、後で必ず軋む。軋まずに済んだのなら、それでよい」"
+   ],
+   "effects": [
+    {
+     "unflag": "h_nb_defend"
+    },
+    {
+     "unflag": "h_nb_flee"
+    },
+    {
+     "unflag": "h_nb_letter"
+    },
+    {
+     "unflag": "h_nb_okazaki"
+    },
+    {
+     "unflag": "h_nb_hamamatsu"
+    },
+    {
+     "fame": 10
+    },
+    {
+     "favor": 12
+    },
+    {
+     "money": 200
+    },
+    {
+     "rep": "tokugawa",
+     "n": 10
+    },
+    {
+     "note": "十二箇条に一つずつ答えさせ、徳川の跡取りを死なせずに済ませた。"
+    }
+   ],
+   "end": "答えられた十二箇条"
+  },
+  "flee": {
+   "speaker": "nyobo",
+   "art": "court",
+   "text": [
+    "信康は二俣で腹を切った。沙汰は変わらなかった。だが、佐鳴の湖のほとりに塚は立たず、御台様は「病で身まかられた」とだけ記された。",
+    "三河の山寺では、名を変えた尼がひとり、経を上げているという。{nyobo}は{player}に薄い紙包みを渡した。中には髪が一房あった。「これだけは、焼かずにおきました」"
+   ],
+   "effects": [
+    {
+     "unflag": "h_nb_defend"
+    },
+    {
+     "unflag": "h_nb_flee"
+    },
+    {
+     "unflag": "h_nb_letter"
+    },
+    {
+     "unflag": "h_nb_okazaki"
+    },
+    {
+     "unflag": "h_nb_hamamatsu"
+    },
+    {
+     "fame": 6
+    },
+    {
+     "money": 120
+    },
+    {
+     "note": "{tsukiyama}を生かしたが、若殿は二俣で腹を切った。"
+    }
+   ],
+   "end": "焼かずにおいた髪"
+  },
+  "s7": {
+   "at": {
+    "place": "okazaki"
+   },
+   "goal": "徳川の家の沙汰を見届ける",
+   "wait": {
+    "fired": "nobuyasu"
+   },
+   "speaker": "samurai",
+   "art": "disaster",
+   "text": [
+    "御台様は佐鳴の湖のほとりで殺された。信康様は二俣城で腹を切った。二十一である。介錯を命じられた者が泣いて刀を取り落とし、代わった者が首を落としたという。",
+    "岡崎の町は、戦のあとより静かだった。{samurai}は門の柱に手をついて言った。「殿は、何も仰せにならぬそうだ。何も。……十二箇条に、否と言ってくれる人は、誰もおらなんだ」"
+   ],
+   "choices": [
+    {
+     "label": "二俣へ行き、墓に水を手向ける",
+     "next": "end_grave"
+    },
+    {
+     "label": "文の写しを焼き捨てる",
+     "if": {
+      "flag": "h_nb_letter"
+     },
+     "next": "end_burn"
+    },
+    {
+     "label": "国を出る岡崎衆の供をする",
+     "next": "end_leave"
+    },
+    {
+     "label": "岡崎に残り、城の務めを続ける",
+     "next": "end_stay"
+    }
+   ]
+  },
+  "end_grave": {
+   "text": [
+    "二俣の寺には、まだ字も彫られていない石が置かれていた。{player}が水を手向けていると、百姓の老人が来て、黙って線香を一本立てた。",
+    "「おれは知らん人だがね」と老人は言った。「二十一で死ぬのは、早い」"
+   ],
+   "effects": [
+    {
+     "unflag": "h_nb_defend"
+    },
+    {
+     "unflag": "h_nb_flee"
+    },
+    {
+     "unflag": "h_nb_letter"
+    },
+    {
+     "unflag": "h_nb_okazaki"
+    },
+    {
+     "unflag": "h_nb_hamamatsu"
+    },
+    {
+     "fame": 3
+    },
+    {
+     "note": "二俣で、徳川の若殿の墓に水を手向けた。"
+    }
+   ],
+   "end": "字のない石"
+  },
+  "end_burn": {
+   "text": [
+    "{player}は写しを灯にかざした。甲斐の医者の名も、咳の薬の名も、後から足された添え書きも、一緒に灰になった。残しておけば、次は{player}の首が飛ぶ。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_nb_defend"
+    },
+    {
+     "unflag": "h_nb_flee"
+    },
+    {
+     "unflag": "h_nb_letter"
+    },
+    {
+     "unflag": "h_nb_okazaki"
+    },
+    {
+     "unflag": "h_nb_hamamatsu"
+    },
+    {
+     "note": "{tsukiyama}の文の写しを焼き捨てた。"
+    }
+   ],
+   "end": "灰になった添え書き"
+  },
+  "end_leave": {
+   "text": [
+    "岡崎衆の三人が、家族を連れて国を出た。{player}は荷を担いで峠まで供をした。峠の上で、一人が振り返って城下を見下ろし、何も言わずに歩き出した。",
+    "牢人になった者が、次にどこで誰に仕えるのか、本人たちも知らなかった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_nb_defend"
+    },
+    {
+     "unflag": "h_nb_flee"
+    },
+    {
+     "unflag": "h_nb_letter"
+    },
+    {
+     "unflag": "h_nb_okazaki"
+    },
+    {
+     "unflag": "h_nb_hamamatsu"
+    },
+    {
+     "fame": 2
+    },
+    {
+     "money": 80
+    },
+    {
+     "rep": "tokugawa",
+     "n": -5
+    },
+    {
+     "note": "若殿の死の後、国を出る岡崎衆の供をした。"
+    }
+   ],
+   "end": "峠を越える者"
+  },
+  "end_stay": {
+   "text": [
+    "岡崎の城は、城主のいない城になった。奥は空になり、廊下は掃き清められ、何事もなかったように務めが続いた。{player}も務めを続けた。家というものは、そうやって続くらしい。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_nb_defend"
+    },
+    {
+     "unflag": "h_nb_flee"
+    },
+    {
+     "unflag": "h_nb_letter"
+    },
+    {
+     "unflag": "h_nb_okazaki"
+    },
+    {
+     "unflag": "h_nb_hamamatsu"
+    },
+    {
+     "favor": 4
+    },
+    {
+     "rep": "tokugawa",
+     "n": 5
+    },
+    {
+     "note": "若殿の死の後も、岡崎の城の務めを続けた。"
+    }
+   ],
+   "end": "空になった奥"
+  },
+  "late": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "nb_defend"
+     },
+     "next": "defend"
+    },
+    {
+     "if": {
+      "branch": "nb_flee"
+     },
+     "next": "flee"
+    },
+    {
+     "next": "late_rec"
+    }
+   ]
+  },
+  "late_rec": {
+   "text": [
+    "旅の途中で噂を聞いた。徳川の御台様が殺され、嫡男の信康様が二俣城で腹を切ったという。信長の疑いだとも、家中の割れだとも言われ、どれが本当かは誰も知らない。",
+    "「人の家のことは、分からぬものよ」と、旅籠の主は言った。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_nb_defend"
+    },
+    {
+     "unflag": "h_nb_flee"
+    },
+    {
+     "unflag": "h_nb_letter"
+    },
+    {
+     "unflag": "h_nb_okazaki"
+    },
+    {
+     "unflag": "h_nb_hamamatsu"
+    },
+    {
+     "note": "徳川の若殿が二俣城で腹を切ったと聞いた。"
+    }
+   ],
+   "end": "間に合わなかった"
+  }
+ },
+ "branches": [
+  {
+   "id": "nb_defend",
+   "event": "nobuyasu",
+   "order": 1,
+   "why": "主人公が安土で十二箇条を一つずつ崩させた",
+   "when": {
+    "flag": "h_nb_defend"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "信長の十二箇条に[[p:酒井忠次]]が一つずつ答え、[[p:築山殿]]の文は後から書き足されたものと示された。{r_tokugawa}の嫡男の信康は家督を外されて遠江の端へ移され、命は助かった。",
+    "do": [
+     [
+      "add",
+      "tokugawa",
+      "stability",
+      -0.1
+     ]
+    ],
+    "imp": 2,
+    "at": "okazaki"
+   }
+  },
+  {
+   "id": "nb_flee",
+   "event": "nobuyasu",
+   "order": 2,
+   "why": "主人公が築山殿を尼寺へ逃がした",
+   "when": {
+    "flag": "h_nb_flee"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "{r_tokugawa}は嫡男の信康を二俣城で切腹させた。正室の[[p:築山殿]]は「病で身まかった」と記されたが、三河の山寺に名を変えた尼が入ったという話が残った。",
+    "do": [
+     [
+      "add",
+      "tokugawa",
+      "stability",
+      -0.15
+     ]
+    ],
+    "imp": 2,
+    "at": "okazaki"
+   }
+  }
+ ]
+}

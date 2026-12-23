@@ -1,0 +1,824 @@
+{
+ "format": "ima-rpg-story",
+ "version": 1,
+ "id": "sg_h_hetsugigawa",
+ "kind": "history",
+ "title": "渡るなと申したに",
+ "lore": {
+  "title": "渡るなと申したに（元親記・九州記ほか）",
+  "text": [
+   "天正十四年（1586年）十二月、豊後を救うために先発した四国勢は、戸次川で島津家久に大敗した。",
+   "渡河に反対する諸将を軍監の仙石秀久が押し切り、川を渡ったところを島津の釣り野伏せに包まれた。長宗我部元親の嫡男・信親は二十二で討死し、元親はこの後、人が変わったようになったと伝わる。",
+   "軍監は戦場を離れて讃岐へ帰り、所領を召し上げられた。"
+  ]
+ },
+ "era": "sengoku",
+ "event": "hetsugigawa",
+ "lead": 8,
+ "before": [
+  "s1",
+  "s2van",
+  "s2shimazu",
+  "s3",
+  "s3ford",
+  "s3ng",
+  "s3to",
+  "s4",
+  "s4wait",
+  "s4ng",
+  "s5",
+  "s5rout",
+  "s5ng",
+  "s6"
+ ],
+ "onFired": "late",
+ "cast": {
+  "funai": {
+   "scnPlace": "funai"
+  },
+  "usuki": {
+   "scnPlace": "usuki"
+  },
+  "oko": {
+   "scnPlace": "oko"
+  },
+  "chosokabe": {
+   "scnRealm": "chosokabe"
+  },
+  "shimazu": {
+   "scnRealm": "shimazu"
+  },
+  "otomo": {
+   "scnRealm": "otomo"
+  },
+  "motochika": {
+   "person": "ruler:chosokabe"
+  },
+  "nobuchika": {
+   "scnPerson": "長宗我部信親"
+  },
+  "iehisa": {
+   "scnPerson": "島津家久"
+  },
+  "shonin": {
+   "scnPerson": "田原紹忍"
+  },
+  "gunkan": {
+   "npc": "讃岐の軍監",
+   "sex": "m"
+  },
+  "funabito": {
+   "npc": "豊後の渡し守",
+   "sex": "m"
+  }
+ },
+ "start": "s1",
+ "scenes": {
+  "s1": {
+   "at": {
+    "place": "funai",
+    "building": "inn"
+   },
+   "goal": "{funai}の旅籠で、豊後の有様を聞く",
+   "speaker": "funabito",
+   "art": "inn",
+   "text": [
+    "{funai}の町は、半分がもう空だった。島津は豊後の南から雪崩れ込み、城という城が落ちている。大坂からの本軍はまだ海の上で、先に着いたのは四国の衆だけだった。",
+    "{funabito}が川の方を顎でしゃくった。「戸次川よ。冬は水が浅い。渡れぬことはないが、渡ったら戻れん。向こう岸は島津の山だ」",
+    "「四国の衆が陣を敷いておる。荷を運ぶ者を探しておるよ。……南からは、島津の物見が毎晩来る。あっちも人を使うておるそうだ」"
+   ],
+   "choices": [
+    {
+     "label": "四国勢の陣に、荷駄の者として入る",
+     "effects": [
+      {
+       "flag": "h_hg_van"
+      },
+      {
+       "note": "戸次川の四国勢の陣に荷駄の者として入った。"
+      }
+     ],
+     "next": "s2van"
+    },
+    {
+     "label": "島津方の物見に雇われ、川向こうへ渡る",
+     "effects": [
+      {
+       "flag": "h_hg_shimazu"
+      },
+      {
+       "note": "島津方の物見に雇われ、戸次川の向こうへ渡った。"
+      }
+     ],
+     "next": "s2shimazu"
+    }
+   ]
+  },
+  "s2van": {
+   "at": {
+    "place": "funai",
+    "building": "barracks"
+   },
+   "goal": "四国勢の陣で{nobuchika}を見る",
+   "speaker": "nobuchika",
+   "art": "camp",
+   "text": [
+    "陣には、土佐と阿波と讃岐の旗が並んでいた。あわせて六千ほど。向こう岸の島津は、数も知れぬ。",
+    "{nobuchika}は二十二だった。背が高く、声が低く、兵の名をよく覚えていた。荷駄の{player}にまで「ご苦労」と声をかける。",
+    "「渡るな、と父が申しておる。本軍が着くまで川を盾にせよ、と。……軍監殿は、渡れと仰せだ。渡らねば、大坂へ何と申し開きする、と」"
+   ],
+   "next": "s3"
+  },
+  "s2shimazu": {
+   "at": {
+    "place": "usuki",
+    "building": "barracks"
+   },
+   "goal": "島津の陣で{iehisa}の下知を聞く",
+   "speaker": "iehisa",
+   "art": "camp",
+   "text": [
+    "川向こうの山の陣は、四国勢の陣よりずっと静かだった。焚き火が少なく、人の声もしない。数を隠しているのだと、すぐに分かった。",
+    "{iehisa}は床几に腰かけ、川の絵図を膝に広げていた。「釣り野伏せじゃ。真ん中を薄うして、わざと押させる。押してきたら両の山から包む。島津はこれしかせぬ。これしかせぬのに、毎度かかる」",
+    "「かかるには、相手に急ぐ理由が要る。……あちらには、あるようじゃな」"
+   ],
+   "next": "s3"
+  },
+  "s3": {
+   "at": {
+    "place": "funai"
+   },
+   "goal": "戸次川の浅瀬と、向こう岸の山を見て回る",
+   "speaker": "funabito",
+   "art": "road",
+   "text": [
+    "{funabito}の小舟で、{player}は川を上下した。冬の戸次川は膝の深さの瀬が三つ。だが瀬の向こうは、すぐに低い山が二つ迫っている。",
+    "「渡るのは楽よ。戻るのが地獄だ」と渡し守は言った。「川の中で追われたら、足も立たん、刀も振れん」"
+   ],
+   "choices": [
+    {
+     "label": "浅瀬の数と、向こうの山の陰を細かく測る",
+     "check": {
+      "skill": "stealth",
+      "dc": 30,
+      "win": "s3ford",
+      "lose": "s3ng"
+     }
+    },
+    {
+     "label": "{funabito}に銭を払い、川の底と潮の加減を教わる（70）",
+     "if": {
+      "money": 70
+     },
+     "effects": [
+      {
+       "money": -70
+      }
+     ],
+     "next": "s3ford"
+    },
+    {
+     "label": "見ただけで陣に戻る",
+     "next": "s3ng"
+    }
+   ]
+  },
+  "s3ford": {
+   "text": [
+    "{player}は三つの瀬を歩いて渡り、戻りながら水底の石を数えた。渡れるのは三か所、戻れるのは一か所だけである。向こう岸の二つの山は、どちらも裾に深い笹藪があり、人が千人隠れても見えない。",
+    "絵図を描き、藪の位置に印を打った。これを見れば、渡ってはならぬことは子どもにも分かる。"
+   ],
+   "effects": [
+    {
+     "flag": "h_hg_ford"
+    },
+    {
+     "xp": "stealth",
+     "n": 3
+    },
+    {
+     "note": "戸次川の浅瀬と、向こう岸の笹藪の位置を絵図にした。"
+    }
+   ],
+   "next": "s3to"
+  },
+  "s3ng": {
+   "text": [
+    "川霧が出て、向こう岸は影しか見えなかった。{player}は濡れた足で陣に戻った。"
+   ],
+   "next": "s3to"
+  },
+  "s3to": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "flag": "h_hg_shimazu"
+     },
+     "next": "s5"
+    },
+    {
+     "next": "s4"
+    }
+   ]
+  },
+  "s4": {
+   "at": {
+    "place": "funai",
+    "building": "barracks"
+   },
+   "goal": "四国勢の軍議の場に出る",
+   "speaker": "gunkan",
+   "art": "camp",
+   "text": [
+    "軍議は荒れた。{nobuchika}も、阿波の将も、豊後の{shonin}までもが「本軍を待つべし」と言った。",
+    "{gunkan}は床几を蹴って立った。「待てば、豊後が落ちる。落ちれば、我らが怠けたことになる。大坂への聞こえを考えよ。……渡る。明朝、渡る」",
+    "誰も、軍監に逆らえなかった。軍監は数ではなく、上の名で物を言う。"
+   ],
+   "choices": [
+    {
+     "label": "荷駄の者として黙って従う",
+     "next": "s6"
+    },
+    {
+     "label": "絵図を広げ、戻れる瀬が一つしかないことを軍議に示す",
+     "if": {
+      "flag": "h_hg_ford"
+     },
+     "turn": true,
+     "guide": "戻れぬ川は、渡る前に分かる",
+     "check": {
+      "skill": "letters",
+      "dc": 36,
+      "win": "s4wait",
+      "lose": "s4ng"
+     }
+    },
+    {
+     "label": "{nobuchika}に、父の下知の書付を大坂への申し開きに使うよう進言する",
+     "turn": true,
+     "guide": "上の名には、上の名で返す",
+     "check": {
+      "skill": "speech",
+      "dc": 38,
+      "win": "s4wait",
+      "lose": "s4ng"
+     }
+    }
+   ]
+  },
+  "s4wait": {
+   "speaker": "nobuchika",
+   "art": "camp",
+   "text": [
+    "{player}の絵図が筵の上に広げられた。渡れる瀬が三つ、戻れる瀬が一つ。向こう岸の笹藪には、墨で大きく丸が打ってある。",
+    "{nobuchika}は絵図を軍監の前に押しやり、父からの書付を添えた。「渡らぬ理由は、我が父の下知にござる。大坂への申し開きは、この書付で足りましょう。足らねば、戦の後に私が腹を切ります」",
+    "軍監はしばらく絵図を睨み、やがて何も言わずに陣を出ていった。四国勢は川を渡らなかった。三日後、本軍の帆が別府の湾に現れた。"
+   ],
+   "effects": [
+    {
+     "flag": "h_hg_wait"
+    },
+    {
+     "fame": 9
+    },
+    {
+     "favor": 10
+    },
+    {
+     "rep": "chosokabe",
+     "n": 12
+    },
+    {
+     "xp": "letters",
+     "n": 3
+    },
+    {
+     "note": "戸次川の絵図を軍議に示し、四国勢に川を渡らせなかった。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s4ng": {
+   "speaker": "gunkan",
+   "text": [
+    "「荷駄の分際で軍議に口を出すか」軍監は絵図を蹴り飛ばした。筵の上に、墨の丸が泥で汚れたまま残った。"
+   ],
+   "next": "s6"
+  },
+  "s5": {
+   "at": {
+    "place": "usuki",
+    "building": "barracks"
+   },
+   "goal": "島津の陣で、伏せ勢の置き方を談じる",
+   "speaker": "iehisa",
+   "art": "camp",
+   "text": [
+    "{iehisa}は、真ん中の備えをわざと薄くし、旗を半分に減らさせていた。「少のう見せる。向こうは渡る。それだけじゃ」",
+    "「じゃが、包んだあとが難しい。逃げ道が一つでも残れば、半分は帰る。帰った者は、次も来る」"
+   ],
+   "choices": [
+    {
+     "label": "物見の役だけをこなす",
+     "next": "s6"
+    },
+    {
+     "label": "絵図を差し出し、戻れる瀬の出口にも伏せを置かせる",
+     "if": {
+      "flag": "h_hg_ford"
+     },
+     "turn": true,
+     "guide": "戻り道を塞げば、一人も帰らぬ",
+     "check": {
+      "skill": "stealth",
+      "dc": 36,
+      "win": "s5rout",
+      "lose": "s5ng"
+     }
+    }
+   ]
+  },
+  "s5rout": {
+   "speaker": "iehisa",
+   "art": "war",
+   "text": [
+    "{player}は絵図の、戻れる唯一の瀬に印を打って差し出した。{iehisa}はそこへ五百を伏せさせ、川中に杭を打たせた。",
+    "明くる朝、四国勢は三つの瀬から渡ってきた。真ん中の薄い備えが崩れ、追って山に入ったところで両の笹藪が立ち上がった。",
+    "川へ逃げ戻った者は、杭と伏せ勢に止められた。日が暮れるころ、川は赤く濁っていた。{iehisa}は床几から立って手を合わせた。「惜しい若武者がおった。名乗って斬り死んだ。……名を書き留めておけ」"
+   ],
+   "effects": [
+    {
+     "flag": "h_hg_rout"
+    },
+    {
+     "fame": 7
+    },
+    {
+     "rep": "shimazu",
+     "n": 12
+    },
+    {
+     "rep": "chosokabe",
+     "n": -10
+    },
+    {
+     "xp": "stealth",
+     "n": 3
+    },
+    {
+     "note": "戻り道の瀬にも伏せを置かせ、四国勢を戸次川で殲滅させた。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s5ng": {
+   "text": [
+    "{iehisa}は絵図を一瞥しただけだった。「伏せは、足りておる」{player}の印は使われなかった。"
+   ],
+   "next": "s6"
+  },
+  "s6": {
+   "at": {
+    "place": "funai"
+   },
+   "goal": "戸次川の戦を見届ける",
+   "wait": {
+    "days": 4
+   },
+   "speaker": "funabito",
+   "art": "war",
+   "text": [
+    "十二月十二日の朝、川霧の中を人が渡りはじめた。{funabito}は舟を岸に引き上げ、小屋の戸を閉めた。「今日は出さん。何があっても出さん」"
+   ],
+   "next": "aftergo"
+  },
+  "aftergo": {
+   "at": {
+    "place": "funai"
+   },
+   "goal": "戸次川の戦の成り行きを見届ける",
+   "wait": {
+    "settled": "hetsugigawa"
+   },
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "hg_wait"
+     },
+     "next": "wait"
+    },
+    {
+     "if": {
+      "branch": "hg_rout"
+     },
+     "next": "rout"
+    },
+    {
+     "next": "s7"
+    }
+   ]
+  },
+  "wait": {
+   "speaker": "nobuchika",
+   "art": "camp",
+   "text": [
+    "四国勢は川を渡らなかった。島津は薄い備えのまま十日待ち、本軍の帆が湾に見えると、焼きながら南へ引いていった。豊後は荒れたが、四国の六千は六千のまま残った。",
+    "{nobuchika}は陣払いの日、{player}に自分の脇差を差し出した。「渡っておれば、私は今日ここにおらぬ。……父に、渡らなんだと伝えてくれ」",
+    "軍監は大坂で申し開きをし、咎めを受けたという。渡らなかったことで。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hg_wait"
+    },
+    {
+     "unflag": "h_hg_rout"
+    },
+    {
+     "unflag": "h_hg_ford"
+    },
+    {
+     "unflag": "h_hg_van"
+    },
+    {
+     "unflag": "h_hg_shimazu"
+    },
+    {
+     "fame": 11
+    },
+    {
+     "favor": 12
+    },
+    {
+     "money": 250
+    },
+    {
+     "rep": "chosokabe",
+     "n": 12
+    },
+    {
+     "note": "四国勢に戸次川を渡らせず、長宗我部の嫡男を生かした。"
+    }
+   ],
+   "end": "渡らなかった川"
+  },
+  "rout": {
+   "speaker": "iehisa",
+   "art": "war",
+   "text": [
+    "四国勢は、ほとんど帰らなかった。長宗我部の嫡男は川向こうで討死し、阿波と讃岐の将も討たれた。軍監だけが、別の瀬から抜けて讃岐へ帰ったという。",
+    "島津は府内を取り、豊後の奥まで馬を進めた。{iehisa}は{player}に褒美の刀を与えて言った。「よう見ておった。……じゃが、よう見える者は、よう憶えてもしまう。忘れとうなったら、酒を飲め」"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hg_wait"
+    },
+    {
+     "unflag": "h_hg_rout"
+    },
+    {
+     "unflag": "h_hg_ford"
+    },
+    {
+     "unflag": "h_hg_van"
+    },
+    {
+     "unflag": "h_hg_shimazu"
+    },
+    {
+     "fame": 8
+    },
+    {
+     "money": 300
+    },
+    {
+     "rep": "shimazu",
+     "n": 12
+    },
+    {
+     "note": "戸次川で四国勢の戻り道を塞がせ、ほとんど帰さなかった。"
+    }
+   ],
+   "end": "帰らなかった六千"
+  },
+  "s7": {
+   "at": {
+    "place": "funai"
+   },
+   "goal": "戸次川の戦の成り行きを見届ける",
+   "wait": {
+    "fired": "hetsugigawa"
+   },
+   "speaker": "funabito",
+   "art": "disaster",
+   "text": [
+    "四国勢は渡り、包まれ、川で崩れた。長宗我部の嫡男は二十二で討死した。供の者が最後まで囲んで戦い、誰も逃げなかったという。",
+    "軍監は、戦が決まる前に戦場を離れ、讃岐へ帰った。",
+    "{funabito}が小屋の戸を開けて川を見た。「渡るなと、誰もが申したに」"
+   ],
+   "choices": [
+    {
+     "label": "川の死骸を拾い上げ、土佐の者の名を書き留める",
+     "check": {
+      "skill": "letters",
+      "dc": 24,
+      "win": "end_names",
+      "lose": "end_names_ng"
+     }
+    },
+    {
+     "label": "嫡男の骸を探して、僧に弔わせる",
+     "if": {
+      "flag": "h_hg_van"
+     },
+     "next": "end_bury"
+    },
+    {
+     "label": "島津の陣で、討たれた若武者の名が書き留められるのを見る",
+     "if": {
+      "flag": "h_hg_shimazu"
+     },
+     "next": "end_foe"
+    },
+    {
+     "label": "府内を離れ、南へ逃げる在所の者に加わる",
+     "next": "end_flee"
+    }
+   ]
+  },
+  "end_names": {
+   "text": [
+    "{player}は川岸を三日歩き、引き上げた骸の胴丸の裏や笠の内に書かれた名を写していった。土佐の在所の名が多かった。百二十七人分になった。",
+    "その紙は後に土佐へ渡り、寺の過去帳に書き写されたという。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hg_wait"
+    },
+    {
+     "unflag": "h_hg_rout"
+    },
+    {
+     "unflag": "h_hg_ford"
+    },
+    {
+     "unflag": "h_hg_van"
+    },
+    {
+     "unflag": "h_hg_shimazu"
+    },
+    {
+     "fame": 4
+    },
+    {
+     "xp": "letters",
+     "n": 3
+    },
+    {
+     "note": "戸次川で討たれた土佐の者の名を百二十七人ぶん書き留めた。"
+    }
+   ],
+   "end": "百二十七の名"
+  },
+  "end_names_ng": {
+   "text": [
+    "水に浸かった胴丸の墨は、ほとんど流れていた。{player}が写せたのは十二人分だけだった。残りは、名のない骸として埋められた。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hg_wait"
+    },
+    {
+     "unflag": "h_hg_rout"
+    },
+    {
+     "unflag": "h_hg_ford"
+    },
+    {
+     "unflag": "h_hg_van"
+    },
+    {
+     "unflag": "h_hg_shimazu"
+    },
+    {
+     "note": "戸次川で討たれた者の名を、十二人ぶんしか写せなかった。"
+    }
+   ],
+   "end": "流れた墨"
+  },
+  "end_bury": {
+   "text": [
+    "嫡男の骸は、供の者の骸に囲まれて見つかった。囲みを解かずに死んだ形だった。府内の寺の僧が読経し、{player}は土を掛けた。",
+    "後に聞けば、父の元親はこの日から人が変わったようになり、家中の諫めを聞かなくなったという。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hg_wait"
+    },
+    {
+     "unflag": "h_hg_rout"
+    },
+    {
+     "unflag": "h_hg_ford"
+    },
+    {
+     "unflag": "h_hg_van"
+    },
+    {
+     "unflag": "h_hg_shimazu"
+    },
+    {
+     "fame": 5
+    },
+    {
+     "rep": "chosokabe",
+     "n": 8
+    },
+    {
+     "note": "戸次川で討死した長宗我部の嫡男を、府内の寺で弔った。"
+    }
+   ],
+   "end": "囲みを解かぬまま"
+  },
+  "end_foe": {
+   "speaker": "iehisa",
+   "text": [
+    "島津の陣では、討ち取った若武者の名が丁寧に書き留められていた。{iehisa}は「名乗って死んだ者の名を落とすな」と下知した。敵の名を書く手が、味方の名を書く手より丁寧だった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hg_wait"
+    },
+    {
+     "unflag": "h_hg_rout"
+    },
+    {
+     "unflag": "h_hg_ford"
+    },
+    {
+     "unflag": "h_hg_van"
+    },
+    {
+     "unflag": "h_hg_shimazu"
+    },
+    {
+     "fame": 3
+    },
+    {
+     "rep": "shimazu",
+     "n": 5
+    },
+    {
+     "note": "島津の陣で、討たれた若武者の名が書き留められるのを見た。"
+    }
+   ],
+   "end": "敵の名を書く手"
+  },
+  "end_flee": {
+   "text": [
+    "府内の者は、荷を担いで北へ逃げた。{player}も荷を担いだ。振り返ると、町のどこかから煙が上がっていた。豊後が元に戻るのに、何年かかるのか誰も知らなかった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hg_wait"
+    },
+    {
+     "unflag": "h_hg_rout"
+    },
+    {
+     "unflag": "h_hg_ford"
+    },
+    {
+     "unflag": "h_hg_van"
+    },
+    {
+     "unflag": "h_hg_shimazu"
+    },
+    {
+     "money": 60
+    },
+    {
+     "note": "戸次川の敗けの後、府内を離れる在所の者に加わった。"
+    }
+   ],
+   "end": "北へ逃げる荷"
+  },
+  "late": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "hg_wait"
+     },
+     "next": "wait"
+    },
+    {
+     "if": {
+      "branch": "hg_rout"
+     },
+     "next": "rout"
+    },
+    {
+     "next": "late_rec"
+    }
+   ]
+  },
+  "late_rec": {
+   "text": [
+    "旅の途中で噂を聞いた。豊後の戸次川で四国勢が島津に敗れ、長宗我部の嫡男が討死したという。渡河に反対する将を、軍監が押し切ったのだと。",
+    "「その軍監は、戦の途中で帰ったそうだ」と語る者は、そこを一番面白がった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hg_wait"
+    },
+    {
+     "unflag": "h_hg_rout"
+    },
+    {
+     "unflag": "h_hg_ford"
+    },
+    {
+     "unflag": "h_hg_van"
+    },
+    {
+     "unflag": "h_hg_shimazu"
+    },
+    {
+     "note": "戸次川で四国勢が敗れ、長宗我部の嫡男が討死したと聞いた。"
+    }
+   ],
+   "end": "間に合わなかった"
+  }
+ },
+ "branches": [
+  {
+   "id": "hg_wait",
+   "event": "hetsugigawa",
+   "order": 1,
+   "why": "主人公が戸次川の絵図を軍議に示し、渡河を止めた",
+   "when": {
+    "flag": "h_hg_wait"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "戸次川。渡れる瀬は三つ、戻れる瀬は一つと絵図に示され、{r_chosokabe}らの先発は川を盾に本軍を待った。{n_shimazu}は焼きながら南へ引き、四国勢は損わずに残った。",
+    "do": [
+     [
+      "add",
+      "shimazu",
+      "prestige",
+      3
+     ],
+     [
+      "add",
+      "chosokabe",
+      "prestige",
+      5
+     ]
+    ],
+    "imp": 2,
+    "at": "funai"
+   }
+  },
+  {
+   "id": "hg_rout",
+   "event": "hetsugigawa",
+   "order": 2,
+   "why": "主人公が戻り道の瀬にも島津の伏せを置かせた",
+   "when": {
+    "flag": "h_hg_rout"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "戸次川の戦い。戻り道の瀬にも伏せを置いた{n_shimazu}の[[p:島津家久]]は、渡ってきた四国勢をほとんど帰さなかった。[[p:長宗我部信親]]は討死し、豊後の奥まで島津の馬が進んだ。",
+    "do": [
+     [
+      "battle",
+      "hetsugigawa"
+     ],
+     [
+      "dies",
+      "長宗我部信親",
+      "battle_wound"
+     ],
+     [
+      "add",
+      "chosokabe",
+      "prestige",
+      -18
+     ],
+     [
+      "add",
+      "shimazu",
+      "prestige",
+      10
+     ]
+    ],
+    "imp": 2,
+    "at": "funai"
+   }
+  }
+ ]
+}

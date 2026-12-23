@@ -1,0 +1,782 @@
+{
+ "format": "ima-rpg-story",
+ "version": 1,
+ "id": "sg_h_hitotoribashi",
+ "kind": "history",
+ "title": "人取橋",
+ "lore": {
+  "title": "人取橋（政宗記・伊達治家記録ほか）",
+  "text": [
+   "天正十四年（1586年）正月、父輝宗を失った伊達政宗は二本松城を囲んだ。そこへ佐竹・蘆名・岩城ら連合軍およそ三万が攻めかかった。伊達勢は七千。",
+   "政宗は人取橋のあたりで危うく討たれかけ、七十三歳の老臣・鬼庭左月斎が殿軍に立って討死した。",
+   "それでも連合軍は、その夜のうちに兵を引いた。陣の内の不和と、留守にした自国の事情のためだったという。勝ちきらなかった側が、結局は負けた。"
+  ]
+ },
+ "era": "sengoku",
+ "event": "hitotoribashi",
+ "lead": 8,
+ "before": [
+  "s1",
+  "s2date",
+  "s2allies",
+  "s3",
+  "s3word",
+  "s3ng",
+  "s3to",
+  "s4",
+  "s4sagetsu",
+  "s4ng",
+  "s5",
+  "s5rout",
+  "s5ng",
+  "s6"
+ ],
+ "onFired": "late",
+ "cast": {
+  "nihonmatsu": {
+   "scnPlace": "nihonmatsu"
+  },
+  "kurokawa": {
+   "scnPlace": "kurokawa"
+  },
+  "yonezawa": {
+   "scnPlace": "yonezawa"
+  },
+  "date": {
+   "scnRealm": "date"
+  },
+  "satake": {
+   "scnRealm": "satake"
+  },
+  "ashina": {
+   "scnRealm": "ashina"
+  },
+  "masamune": {
+   "person": "ruler:date"
+  },
+  "yoshishige": {
+   "person": "ruler:satake"
+  },
+  "kagetsuna": {
+   "scnPerson": "片倉景綱"
+  },
+  "shigezane": {
+   "scnPerson": "伊達成実"
+  },
+  "rojin": {
+   "npc": "伊達の老臣の小姓",
+   "sex": "m"
+  },
+  "ashigaru": {
+   "npc": "連合勢の足軽",
+   "sex": "m"
+  }
+ },
+ "start": "s1",
+ "scenes": {
+  "s1": {
+   "at": {
+    "place": "nihonmatsu",
+    "building": "inn"
+   },
+   "goal": "{nihonmatsu}の旅籠で、囲みの話を聞く",
+   "speaker": "ashigaru",
+   "art": "inn",
+   "text": [
+    "正月だというのに、{nihonmatsu}の在所に餅の匂いはしなかった。城は伊達に囲まれ、町の者は蔵の物を埋めて山へ逃げる支度をしている。",
+    "{ashigaru}が囲炉裏で手をあぶった。「伊達の若殿は十九だ。去年、父御を敵の手の中で撃たせた。あの若さで、親ごと撃てと命じたんだ。そういう人が囲んでおる」",
+    "「常陸の佐竹様が、蘆名も岩城も石川も連れて出てくるそうだ。三万だと。伊達は七千。……人手が要る戦が、二つ始まる」"
+   ],
+   "choices": [
+    {
+     "label": "伊達の陣に、荷駄の者として入る",
+     "effects": [
+      {
+       "flag": "h_ht_date"
+      },
+      {
+       "note": "伊達の陣に荷駄の者として入った。"
+      }
+     ],
+     "next": "s2date"
+    },
+    {
+     "label": "南から来る連合勢に加わる",
+     "effects": [
+      {
+       "flag": "h_ht_allies"
+      },
+      {
+       "note": "佐竹を頭とする連合勢に加わった。"
+      }
+     ],
+     "next": "s2allies"
+    }
+   ]
+  },
+  "s2date": {
+   "at": {
+    "place": "nihonmatsu",
+    "building": "barracks"
+   },
+   "goal": "伊達の陣で{kagetsuna}に会う",
+   "speaker": "kagetsuna",
+   "art": "camp",
+   "text": [
+    "伊達の陣は若かった。将も兵も若く、声が大きい。その中で、{kagetsuna}だけが静かだった。",
+    "「三万が来る。こちらは七千だ。退けば二本松の囲みが解け、父上の弔いが消える。進めば囲まれる」{kagetsuna}は雪を見ていた。「殿は退かぬ。十九の殿が退くと言われたことは、一度もない」",
+    "「陣の後ろに、七十三の老人がおる。鬼庭左月斎。隠居の身で、今度の戦に自分から出てきた。あの御仁が後ろにおると、兵が落ち着く」"
+   ],
+   "next": "s3"
+  },
+  "s2allies": {
+   "at": {
+    "place": "nihonmatsu",
+    "building": "barracks"
+   },
+   "goal": "連合勢の陣で、陣立てを見る",
+   "speaker": "ashigaru",
+   "art": "camp",
+   "text": [
+    "三万の陣は、見渡すかぎり旗で埋まっていた。だが、その旗はてんでばらばらの向きを向いていた。佐竹、蘆名、岩城、石川、白河——八家が寄り集まって、互いの陣の間に空き地がある。",
+    "{ashigaru}が煮炊きの手を止めずに言った。「どこの衆も、先陣は嫌だと言うておる。手柄は欲しいが、死にたくはない。三万おるのに、動くのは三千ずつよ」",
+    "「それに、常陸では里見が動いておるという噂だ。佐竹様は国を空けておられる」"
+   ],
+   "next": "s3"
+  },
+  "s3": {
+   "at": {
+    "place": "nihonmatsu"
+   },
+   "goal": "雪の野を歩いて、両陣の継ぎ目を見る",
+   "speaker": "rojin",
+   "art": "road",
+   "text": [
+    "阿武隈川に架かる橋は、人取橋と呼ばれていた。古い戦の名残の名だという。橋のこちらに伊達、向こうに連合。雪の野に、足跡が二通りついている。",
+    "{player}は両方の陣を見た。連合の陣は大きいが、家ごとに間が空いている。伊達の陣は小さいが、継ぎ目がない。",
+    "{rojin}——左月斎に付いている小姓が、橋のたもとで馬の世話をしていた。「爺様は、橋の手前に陣を敷けと申しておられます。退くときに、ここを通らねばならぬから、と」"
+   ],
+   "choices": [
+    {
+     "label": "両陣の継ぎ目と、退き道を歩いて測る",
+     "check": {
+      "skill": "stealth",
+      "dc": 28,
+      "win": "s3word",
+      "lose": "s3ng"
+     }
+    },
+    {
+     "label": "連合勢の足軽に酒を振る舞い、どの家が先陣を嫌がっているか聞き出す",
+     "check": {
+      "skill": "speech",
+      "dc": 28,
+      "win": "s3word",
+      "lose": "s3ng"
+     }
+    },
+    {
+     "label": "何もせず、陣に戻る",
+     "next": "s3ng"
+    }
+   ]
+  },
+  "s3word": {
+   "text": [
+    "{player}は二日かけて雪の野を歩いた。連合の八家のうち、先陣に立つ気があるのは二家だけである。残りは後ろで旗を立てているだけだ。常陸と岩城からは、国元の急を知らせる早馬が続けざまに来ている。",
+    "伊達の陣は、橋の手前に退き道を一本だけ残していた。細い。三万に押されれば、そこで詰まる。"
+   ],
+   "effects": [
+    {
+     "flag": "h_ht_word"
+    },
+    {
+     "xp": "stealth",
+     "n": 2
+    },
+    {
+     "note": "両陣の継ぎ目と退き道、そして連合勢の内輪の事情を見て回った。"
+    }
+   ],
+   "next": "s3to"
+  },
+  "s3ng": {
+   "text": [
+    "雪が深く、歩けば足跡が残る。{player}は橋の手前で引き返した。どちらの陣のことも、噂より先には分からなかった。"
+   ],
+   "next": "s3to"
+  },
+  "s3to": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "flag": "h_ht_date"
+     },
+     "next": "s4"
+    },
+    {
+     "next": "s5"
+    }
+   ]
+  },
+  "s4": {
+   "at": {
+    "place": "nihonmatsu",
+    "building": "barracks"
+   },
+   "goal": "伊達の陣で、退き道の支度を談じる",
+   "speaker": "kagetsuna",
+   "art": "camp",
+   "text": [
+    "朝、連合勢が動いた。三万の鬨が雪に響き、伊達の前備えが押し込まれていく。{masamune}は前へ出ようとし、{shigezane}がその馬の口を取って止めた。",
+    "{kagetsuna}が{player}を見た。「殿を下げる。殿軍は左月斎様が買って出られた。七十三だぞ」"
+   ],
+   "choices": [
+    {
+     "label": "言われたとおり荷駄を下げる",
+     "next": "s6"
+    },
+    {
+     "label": "退き道を広げ、橋の手前に替え馬と伏せ勢を置いて殿軍を薄くする",
+     "if": {
+      "flag": "h_ht_word"
+     },
+     "turn": true,
+     "guide": "退き道が詰まらねば、老人が死なずに済む",
+     "check": {
+      "skill": "stealth",
+      "dc": 36,
+      "win": "s4sagetsu",
+      "lose": "s4ng"
+     }
+    }
+   ]
+  },
+  "s4sagetsu": {
+   "speaker": "rojin",
+   "art": "war",
+   "text": [
+    "{player}は前の夜のうちに、橋の手前の雪を踏み固め、細道の横に二本目の道を掘り抜いた。替え馬を三十、藪の陰に繋いだ。",
+    "昼、伊達が崩れた。だが退き道は詰まらなかった。二本の道を分かれて下がり、橋では渋滞が起きなかった。殿軍に立った老人は、矢を三本受けながらも馬に乗ったまま引き、伏せ勢の鉄砲に追い手を止めさせて、生きて橋を渡った。",
+    "{rojin}が泣きながら爺様の具足を脱がせていた。「七十三で、まだ死ぬおつもりでしたよ。……生きて帰ってしまわれた」"
+   ],
+   "effects": [
+    {
+     "flag": "h_ht_sagetsu"
+    },
+    {
+     "fame": 8
+    },
+    {
+     "favor": 10
+    },
+    {
+     "rep": "date",
+     "n": 12
+    },
+    {
+     "xp": "stealth",
+     "n": 3
+    },
+    {
+     "note": "退き道を二本にし、殿軍の老臣を生きて橋の向こうへ帰した。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s4ng": {
+   "speaker": "kagetsuna",
+   "text": [
+    "「荷駄を下げよ。それがお主の役だ」{kagetsuna}は馬を返した。細い退き道に、人と馬が詰まりはじめていた。"
+   ],
+   "next": "s6"
+  },
+  "s5": {
+   "at": {
+    "place": "nihonmatsu",
+    "building": "barracks"
+   },
+   "goal": "連合勢の陣で、明日の押し方を談じる",
+   "speaker": "ashigaru",
+   "art": "camp",
+   "text": [
+    "昼の押しで、伊達は橋の向こうへ下がった。あと一押しである。だが日が傾くと、陣から陣へ使いが走り、どこかで声が荒くなった。",
+    "「常陸で里見が動いた」「岩城の兵糧が切れた」「先陣の手柄が偏っておる」——理由はいくつもあり、どれも引き上げる理由になった。"
+   ],
+   "choices": [
+    {
+     "label": "何も言わず、明日を待つ",
+     "next": "s6"
+    },
+    {
+     "label": "八家の陣を回り、手柄の分け方と兵糧を先に決めて、もう一日つなぎ止める",
+     "if": {
+      "flag": "h_ht_word"
+     },
+     "turn": true,
+     "guide": "あと一日あれば、伊達は潰れる",
+     "check": {
+      "skill": "speech",
+      "dc": 40,
+      "win": "s5rout",
+      "lose": "s5ng"
+     }
+    }
+   ]
+  },
+  "s5rout": {
+   "speaker": "yoshishige",
+   "art": "war",
+   "text": [
+    "{player}は一晩で八つの陣を回った。手柄は首の数ではなく陣の持ち場で分ける。兵糧は佐竹の蔵から先に出す。先陣は二家ずつ、半日で替える。紙に書いて、八つの判を押させた。",
+    "明くる朝、三万が一つの軍として動いた。伊達の七千は橋の手前で二つに割られ、本陣まで矢が届いた。{masamune}は旗を伏せて北へ退き、二本松の囲みは解けた。",
+    "{yoshishige}は床几から立たずに言った。「寄合の軍が一日長く保てば、国が一つ変わる。……そのことに、わしらは今まで気づかなんだ」"
+   ],
+   "effects": [
+    {
+     "flag": "h_ht_rout"
+    },
+    {
+     "fame": 9
+    },
+    {
+     "rep": "satake",
+     "n": 12
+    },
+    {
+     "rep": "date",
+     "n": -10
+    },
+    {
+     "xp": "speech",
+     "n": 3
+    },
+    {
+     "note": "連合勢の八家をもう一日つなぎ止め、伊達勢を人取橋で破らせた。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s5ng": {
+   "text": [
+    "どの陣でも、話は「国元が」で終わった。夜半、まず岩城の陣の灯が消え、次に石川が消えた。朝には、半分の旗がなかった。"
+   ],
+   "next": "s6"
+  },
+  "s6": {
+   "at": {
+    "place": "nihonmatsu"
+   },
+   "goal": "人取橋の戦の夜を越す",
+   "wait": {
+    "days": 3
+   },
+   "speaker": "ashigaru",
+   "art": "war",
+   "text": [
+    "夜通し、雪の上を人が動いていた。どちらが勝っているのか、陣の中にいても分からない。{ashigaru}が火にあたって言った。「三万が負けることはない。勝ちきらぬことは、ある」"
+   ],
+   "next": "aftergo"
+  },
+  "aftergo": {
+   "at": {
+    "place": "nihonmatsu"
+   },
+   "goal": "人取橋の戦の成り行きを見届ける",
+   "wait": {
+    "settled": "hitotoribashi"
+   },
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "ht_sagetsu"
+     },
+     "next": "sagetsu"
+    },
+    {
+     "if": {
+      "branch": "ht_rout"
+     },
+     "next": "rout"
+    },
+    {
+     "next": "s7"
+    }
+   ]
+  },
+  "sagetsu": {
+   "speaker": "kagetsuna",
+   "art": "camp",
+   "text": [
+    "連合勢は、その夜のうちに引き上げていった。理由は向こうの事情で、こちらの働きではない。だが伊達の陣には、死なずに済んだ者が何百人もいた。",
+    "七十三の老人は、三本の矢傷を負ったまま米沢に帰り、春まで生きた。{masamune}は自ら枕元に座ったという。",
+    "{kagetsuna}は{player}に言った。「負け戦で兵が減らぬ。それが一番難しい。……道を二本掘ったのは、お主だったな」"
+   ],
+   "effects": [
+    {
+     "unflag": "h_ht_sagetsu"
+    },
+    {
+     "unflag": "h_ht_rout"
+    },
+    {
+     "unflag": "h_ht_word"
+    },
+    {
+     "unflag": "h_ht_date"
+    },
+    {
+     "unflag": "h_ht_allies"
+    },
+    {
+     "fame": 10
+    },
+    {
+     "favor": 12
+    },
+    {
+     "money": 200
+    },
+    {
+     "rep": "date",
+     "n": 12
+    },
+    {
+     "note": "人取橋の負け戦で退き道を保ち、殿軍の老臣を生かした。"
+    }
+   ],
+   "end": "二本目の道"
+  },
+  "rout": {
+   "speaker": "yoshishige",
+   "art": "war",
+   "text": [
+    "伊達は北へ退き、二本松の囲みは解けた。南奥の国々は、しばらく佐竹の声で動くことになる。十九の当主は、初めて大きな負けを知った。",
+    "陣払いのとき、{player}が書いた一枚の紙——手柄の分け方と兵糧の順——が、八家に写されて持ち帰られた。",
+    "「次に寄り合うときも、これを出せ」{yoshishige}はそう言って、紙を懐に入れた。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_ht_sagetsu"
+    },
+    {
+     "unflag": "h_ht_rout"
+    },
+    {
+     "unflag": "h_ht_word"
+    },
+    {
+     "unflag": "h_ht_date"
+    },
+    {
+     "unflag": "h_ht_allies"
+    },
+    {
+     "fame": 11
+    },
+    {
+     "money": 220
+    },
+    {
+     "rep": "satake",
+     "n": 12
+    },
+    {
+     "rep": "date",
+     "n": -10
+    },
+    {
+     "note": "連合勢をつなぎ止め、伊達勢を人取橋で破らせた。"
+    }
+   ],
+   "end": "一枚の紙の軍"
+  },
+  "s7": {
+   "at": {
+    "place": "nihonmatsu"
+   },
+   "goal": "人取橋の戦の成り行きを見届ける",
+   "wait": {
+    "fired": "hitotoribashi"
+   },
+   "speaker": "rojin",
+   "art": "disaster",
+   "text": [
+    "伊達勢は人取橋で大きく崩れた。若い当主は危うく討たれかけ、殿軍に立った七十三の老臣が、そこで討死した。",
+    "それなのに、連合の三万は夜のうちに引き上げていった。陣の中の揉め事と、国元の急と、誰かの気まぐれのために。",
+    "{rojin}が、主のいない具足を抱えて雪の中に座っていた。「爺様は、勝つためではなく、殿が通るまで橋を塞ぐために出られたのです」"
+   ],
+   "choices": [
+    {
+     "label": "橋のたもとの死骸を集めて、雪の下に埋める",
+     "next": "end_bury"
+    },
+    {
+     "label": "左月斎の具足を米沢まで運ぶ",
+     "if": {
+      "flag": "h_ht_date"
+     },
+     "next": "end_armour"
+    },
+    {
+     "label": "引き上げる連合勢の後を追い、何があったのか確かめる",
+     "if": {
+      "flag": "h_ht_allies"
+     },
+     "next": "end_why"
+    },
+    {
+     "label": "二本松の在所に戻り、埋めた物を掘り返す者を手伝う",
+     "next": "end_dig"
+    }
+   ]
+  },
+  "end_bury": {
+   "text": [
+    "橋のたもとには、両軍の死骸が重なっていた。どちらの旗の者かは、具足を見ても分からぬものが多かった。{player}は在所の者と穴を掘り、雪の下に並べて埋めた。",
+    "橋の名の由来を、在所の老人が教えてくれた。「昔から、ここは人を取る橋でな。名のとおりになるだけよ」"
+   ],
+   "effects": [
+    {
+     "unflag": "h_ht_sagetsu"
+    },
+    {
+     "unflag": "h_ht_rout"
+    },
+    {
+     "unflag": "h_ht_word"
+    },
+    {
+     "unflag": "h_ht_date"
+    },
+    {
+     "unflag": "h_ht_allies"
+    },
+    {
+     "fame": 3
+    },
+    {
+     "note": "人取橋のたもとで、両軍の死骸を埋めた。"
+    }
+   ],
+   "end": "人を取る橋"
+  },
+  "end_armour": {
+   "speaker": "kagetsuna",
+   "text": [
+    "{player}は老臣の具足を馬の背に乗せ、雪の峠を越えて米沢まで運んだ。{kagetsuna}が城の門で受け取り、深く礼をした。「七十三の殿軍のおかげで、十九の殿が生きておる。この家は、その借りを忘れぬ」"
+   ],
+   "effects": [
+    {
+     "unflag": "h_ht_sagetsu"
+    },
+    {
+     "unflag": "h_ht_rout"
+    },
+    {
+     "unflag": "h_ht_word"
+    },
+    {
+     "unflag": "h_ht_date"
+    },
+    {
+     "unflag": "h_ht_allies"
+    },
+    {
+     "fame": 5
+    },
+    {
+     "favor": 8
+    },
+    {
+     "rep": "date",
+     "n": 8
+    },
+    {
+     "note": "人取橋で討死した老臣の具足を、米沢まで運んだ。"
+    }
+   ],
+   "end": "七十三の殿軍"
+  },
+  "end_why": {
+   "text": [
+    "{player}は引き上げる列について歩いた。理由を聞いて回ると、家ごとに違う答えが返ってきた。常陸の急、兵糧、先陣の恨み、年の明けの縁起。どれも本当で、どれも決め手ではない。",
+    "三万の軍が引き上げるのに、理由は一つも要らない。要るのは、残る理由のほうだった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_ht_sagetsu"
+    },
+    {
+     "unflag": "h_ht_rout"
+    },
+    {
+     "unflag": "h_ht_word"
+    },
+    {
+     "unflag": "h_ht_date"
+    },
+    {
+     "unflag": "h_ht_allies"
+    },
+    {
+     "fame": 2
+    },
+    {
+     "xp": "letters",
+     "n": 2
+    },
+    {
+     "note": "人取橋の後、連合勢が引き上げた理由を聞いて回った。"
+    }
+   ],
+   "end": "残る理由"
+  },
+  "end_dig": {
+   "text": [
+    "在所の者が、山に逃げる前に埋めた鍋や米を掘り返していた。{player}も手伝った。掘り当てた甕の中で、味噌だけが無事だった。「戦のたびに埋めて、戦のたびに掘る」と女が笑った。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_ht_sagetsu"
+    },
+    {
+     "unflag": "h_ht_rout"
+    },
+    {
+     "unflag": "h_ht_word"
+    },
+    {
+     "unflag": "h_ht_date"
+    },
+    {
+     "unflag": "h_ht_allies"
+    },
+    {
+     "money": 80
+    },
+    {
+     "note": "人取橋の後、在所の者が埋めた物を掘り返すのを手伝った。"
+    }
+   ],
+   "end": "埋めて掘る"
+  },
+  "late": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "ht_sagetsu"
+     },
+     "next": "sagetsu"
+    },
+    {
+     "if": {
+      "branch": "ht_rout"
+     },
+     "next": "rout"
+    },
+    {
+     "next": "late_rec"
+    }
+   ]
+  },
+  "late_rec": {
+   "text": [
+    "旅の途中で噂を聞いた。奥州の人取橋で、伊達の七千が三万の連合勢と戦い、大きな損害を出したという。それでも連合勢は夜のうちに引き上げ、伊達は残った。",
+    "「勝ったのはどちらかね」と旅籠の客が言い、誰も答えなかった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_ht_sagetsu"
+    },
+    {
+     "unflag": "h_ht_rout"
+    },
+    {
+     "unflag": "h_ht_word"
+    },
+    {
+     "unflag": "h_ht_date"
+    },
+    {
+     "unflag": "h_ht_allies"
+    },
+    {
+     "note": "人取橋で伊達勢が大きな損害を出したと聞いた。"
+    }
+   ],
+   "end": "間に合わなかった"
+  }
+ },
+ "branches": [
+  {
+   "id": "ht_sagetsu",
+   "event": "hitotoribashi",
+   "order": 2,
+   "why": "主人公が退き道を二本にして殿軍を生かした",
+   "when": {
+    "flag": "h_ht_sagetsu"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "人取橋の戦い。{r_date}の七千は{r_satake}らの三万に押されて退いたが、橋の手前に二本の退き道が掘られていたため崩れず、殿軍の老臣も生きて帰った。連合軍は夜のうちに兵を引いた。",
+    "do": [
+     [
+      "battle",
+      "hitotoribashi"
+     ],
+     [
+      "add",
+      "date",
+      "prestige",
+      -2
+     ]
+    ],
+    "imp": 2,
+    "at": "nihonmatsu"
+   }
+  },
+  {
+   "id": "ht_rout",
+   "event": "hitotoribashi",
+   "order": 1,
+   "why": "主人公が連合勢の八家をもう一日つなぎ止めた",
+   "when": {
+    "flag": "h_ht_rout"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "人取橋の戦い。手柄の分け方と兵糧を先に決めた{r_satake}らの連合軍は翌朝も揃って動き、{r_date}の七千を橋の手前で二つに割った。伊達は旗を伏せて北へ退き、二本松の囲みは解けた。",
+    "do": [
+     [
+      "battle",
+      "hitotoribashi"
+     ],
+     [
+      "add",
+      "date",
+      "prestige",
+      -15
+     ],
+     [
+      "add",
+      "satake",
+      "prestige",
+      10
+     ],
+     [
+      "add",
+      "date",
+      "stability",
+      -0.15
+     ]
+    ],
+    "imp": 2,
+    "at": "nihonmatsu"
+   }
+  }
+ ]
+}

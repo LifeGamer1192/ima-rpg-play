@@ -1,0 +1,802 @@
+{
+ "format": "ima-rpg-story",
+ "version": 1,
+ "id": "sg_h_hasedo",
+ "kind": "history",
+ "title": "長谷堂の半月",
+ "lore": {
+  "title": "長谷堂の半月（北越軍談・最上義光記ほか）",
+  "text": [
+   "慶長五年（1600年）九月、上杉景勝の家老・直江兼続は二万余りで出羽に攻め入り、山形の前に立つ長谷堂城を囲んだ。城兵は千ほどだった。",
+   "城は半月持ちこたえ、夜討ちを繰り返して囲みを削った。関ヶ原で西軍が敗れたと知った兼続は撤退を決め、自ら殿軍に立って退いた。",
+   "天下は美濃で決まり、出羽の半月は後から意味を与えられた。"
+  ]
+ },
+ "era": "sengoku",
+ "event": "hasedo",
+ "lead": 8,
+ "before": [
+  "s1",
+  "s2mogami",
+  "s2uesugi",
+  "s3",
+  "s3water",
+  "s3ng",
+  "s3to",
+  "s4",
+  "s4hold",
+  "s4ng",
+  "s5",
+  "s5fall",
+  "s5ng",
+  "s6"
+ ],
+ "onFired": "late",
+ "cast": {
+  "yamagata": {
+   "scnPlace": "yamagata"
+  },
+  "yonezawa": {
+   "scnPlace": "yonezawa"
+  },
+  "mogami": {
+   "scnRealm": "mogami"
+  },
+  "uesugi": {
+   "scnRealm": "uesugi"
+  },
+  "date": {
+   "scnRealm": "date"
+  },
+  "yoshiaki": {
+   "person": "ruler:mogami"
+  },
+  "kagekatsu": {
+   "person": "ruler:uesugi"
+  },
+  "kanetsugu": {
+   "scnPerson": "直江兼続"
+  },
+  "kojuro": {
+   "scnPerson": "片倉景綱"
+  },
+  "josho": {
+   "npc": "長谷堂の城将",
+   "sex": "m"
+  },
+  "hyakusho": {
+   "npc": "最上の在所の百姓",
+   "sex": "f"
+  }
+ },
+ "start": "s1",
+ "scenes": {
+  "s1": {
+   "at": {
+    "place": "yamagata",
+    "building": "inn"
+   },
+   "goal": "{yamagata}の旅籠で、出羽の有様を聞く",
+   "speaker": "hyakusho",
+   "art": "inn",
+   "text": [
+    "九月の出羽は、刈り入れを待つ稲でいっぱいだった。その稲の上を、二万の軍が歩いてくるという。",
+    "{hyakusho}が板間に座って言った。「米沢から来なさる。上杉様よ。{yoshiaki}様は、山形の前の長谷堂で止めるおつもりだと。あそこは小さい城ですが、山形へ行く道がぜんぶあの山の裾を通るんです」",
+    "「城に籠る人手も、囲む方の人足も、どっちも足りておらんそうです。……どっちに行くにしても、刈り入れはもう無理でしょうねえ」"
+   ],
+   "choices": [
+    {
+     "label": "長谷堂の城に入り、籠城の人手に加わる",
+     "effects": [
+      {
+       "flag": "h_hs_mogami"
+      },
+      {
+       "note": "長谷堂城に入り、籠城の人手に加わった。"
+      }
+     ],
+     "next": "s2mogami"
+    },
+    {
+     "label": "上杉の陣に、人足として雇われる",
+     "effects": [
+      {
+       "flag": "h_hs_uesugi"
+      },
+      {
+       "note": "長谷堂を囲む上杉の陣に人足として入った。"
+      }
+     ],
+     "next": "s2uesugi"
+    }
+   ]
+  },
+  "s2mogami": {
+   "at": {
+    "place": "yamagata",
+    "building": "barracks"
+   },
+   "goal": "長谷堂の城で城将に会う",
+   "speaker": "josho",
+   "art": "camp",
+   "text": [
+    "長谷堂は、低い丘の上の小さな城だった。石垣も高くなく、塀は板と土。それでも、山形へ行く道はすべてこの丘の裾を回る。",
+    "{josho}は城兵を数え終えたところだった。「千と、少し。向こうは二万。籠って半月だ。半月の間に、山形が支度を終える」",
+    "「城は落ちるときは落ちる。落ちる前に、向こうを削る。夜討ちだ。毎晩やる。寝かせぬ」"
+   ],
+   "next": "s3"
+  },
+  "s2uesugi": {
+   "at": {
+    "place": "yamagata",
+    "building": "barracks"
+   },
+   "goal": "上杉の陣で{kanetsugu}の下知を聞く",
+   "speaker": "kanetsugu",
+   "art": "camp",
+   "text": [
+    "二万の陣は、刈り入れ前の田を踏み均して敷かれていた。稲が惜しいと人足が言うと、物頭は黙れと言った。",
+    "{kanetsugu}は兜の前立に「愛」の一字を掲げていた。「小城じゃ。囲めば落ちる。……じゃが、落ちるまでが長い。上方の戦が先に決まれば、ここの勝ち負けは紙屑になる」",
+    "「急げ。急げぬなら、堀を埋めよ。人足を使え」"
+   ],
+   "next": "s3"
+  },
+  "s3": {
+   "at": {
+    "place": "yamagata"
+   },
+   "goal": "長谷堂の丘を回り、水の手と夜の道を見る",
+   "speaker": "hyakusho",
+   "art": "road",
+   "text": [
+    "丘の裾を回ると、小さな沢が一本、城の北の斜面に入っていた。城の水は、そこから竹の樋で引かれているらしい。",
+    "{hyakusho}は刈り残した田のそばで言った。「沢は、秋は細いんです。けど涸れはしません。……城の人は、あの沢で生きてなさる」",
+    "夜になると、城の塀の一か所から縄が垂れ、人影が降りていくのが見えた。夜討ちの道である。"
+   ],
+   "choices": [
+    {
+     "label": "沢と樋、そして夜討ちの降り口を確かめる",
+     "check": {
+      "skill": "stealth",
+      "dc": 30,
+      "win": "s3water",
+      "lose": "s3ng"
+     }
+    },
+    {
+     "label": "{hyakusho}に米を分けて、丘の水と道を教わる",
+     "if": {
+      "item": "rations"
+     },
+     "effects": [
+      {
+       "item": "rations",
+       "n": -1
+      }
+     ],
+     "next": "s3water"
+    },
+    {
+     "label": "近づかずに戻る",
+     "next": "s3ng"
+    }
+   ]
+  },
+  "s3water": {
+   "text": [
+    "{player}は沢を上から下までたどった。水を引く竹の樋は三か所で地を離れ、そこだけ土を掘れば断てる。だが、城には雨水を溜めた甕もあるらしく、樋を切っても四、五日は持つ。",
+    "夜討ちの降り口は三つ。どれも笹に隠れ、下りた先が囲み陣の継ぎ目に当たっていた。城方は、囲みの縫い目を正確に知っている。"
+   ],
+   "effects": [
+    {
+     "flag": "h_hs_water"
+    },
+    {
+     "xp": "stealth",
+     "n": 3
+    },
+    {
+     "note": "長谷堂の水の手の樋と、夜討ちの降り口三つを確かめた。"
+    }
+   ],
+   "next": "s3to"
+  },
+  "s3ng": {
+   "text": [
+    "笹を踏む音で矢が飛んできた。{player}は丘を降り、沢の形も道も分からぬまま陣に戻った。"
+   ],
+   "next": "s3to"
+  },
+  "s3to": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "flag": "h_hs_uesugi"
+     },
+     "next": "s5"
+    },
+    {
+     "next": "s4"
+    }
+   ]
+  },
+  "s4": {
+   "at": {
+    "place": "yamagata",
+    "building": "barracks"
+   },
+   "goal": "長谷堂の城で、夜討ちの手筈を談じる",
+   "speaker": "josho",
+   "art": "camp",
+   "text": [
+    "五日目。囲みは堀を埋めはじめ、城の北では樋が二度切られた。夜討ちも、同じ道を使いすぎて待ち伏せされるようになっている。",
+    "{josho}は壁に寄りかかっていた。「あと十日。十日持てば、山形が間に合う。だが、水がもたぬかもしれぬ」"
+   ],
+   "choices": [
+    {
+     "label": "言われたとおり土を運ぶ",
+     "next": "s6"
+    },
+    {
+     "label": "樋を地中に埋め替え、夜討ちの道を毎晩替える手筈を作る",
+     "if": {
+      "flag": "h_hs_water"
+     },
+     "turn": true,
+     "guide": "水と夜の道が続けば、半月は持つ",
+     "check": {
+      "skill": "stealth",
+      "dc": 36,
+      "win": "s4hold",
+      "lose": "s4ng"
+     }
+    },
+    {
+     "label": "伊達の援軍を急がせる使いに立つ",
+     "turn": true,
+     "guide": "隣の国の兵が見えるだけで、囲みは鈍る",
+     "check": {
+      "skill": "speech",
+      "dc": 36,
+      "win": "s4hold",
+      "lose": "s4ng"
+     }
+    }
+   ]
+  },
+  "s4hold": {
+   "speaker": "josho",
+   "art": "war",
+   "text": [
+    "{player}は樋を三尺の深さに埋め替え、切られた口には石を噛ませた。夜討ちの降り口は毎晩替え、下りる人数も変えた。囲む側は、どこから来るか読めなくなった。",
+    "十日目、北の峠に別の旗が見えた。伊達の兵である。{kojuro}の名を聞いて、囲み陣の物頭の声が変わった。",
+    "{josho}は、城の井戸の水を椀で{player}に差し出した。「水が切れぬ城は、落ちぬ。……半月でも、ひと月でも」"
+   ],
+   "effects": [
+    {
+     "flag": "h_hs_hold"
+    },
+    {
+     "fame": 8
+    },
+    {
+     "favor": 10
+    },
+    {
+     "rep": "mogami",
+     "n": 12
+    },
+    {
+     "xp": "stealth",
+     "n": 3
+    },
+    {
+     "note": "長谷堂の水の手を守り、夜討ちの道を毎晩替えて囲みを削った。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s4ng": {
+   "speaker": "josho",
+   "text": [
+    "「人手が要るのだ。土を運べ」{josho}は{player}に鍬を押しつけた。その夜の夜討ちは、待ち伏せに遭って十二人が帰らなかった。"
+   ],
+   "next": "s6"
+  },
+  "s5": {
+   "at": {
+    "place": "yamagata",
+    "building": "barracks"
+   },
+   "goal": "上杉の陣で、城の攻め方を談じる",
+   "speaker": "kanetsugu",
+   "art": "camp",
+   "text": [
+    "{kanetsugu}は焦っていた。上方からの便りが途絶えている。便りがないのは、よい知らせではない。",
+    "「千の城に二万が手間取っておる。夜討ちで寝かせてもらえぬ。……この城の弱みは何じゃ」"
+   ],
+   "choices": [
+    {
+     "label": "人足の役だけをこなす",
+     "next": "s6"
+    },
+    {
+     "label": "水の手の樋と、夜討ちの降り口を図に描いて差し出す",
+     "if": {
+      "flag": "h_hs_water"
+     },
+     "turn": true,
+     "guide": "水を断てば、半月より早く落ちる",
+     "check": {
+      "skill": "letters",
+      "dc": 34,
+      "win": "s5fall",
+      "lose": "s5ng"
+     }
+    }
+   ]
+  },
+  "s5fall": {
+   "speaker": "kanetsugu",
+   "art": "war",
+   "text": [
+    "{player}の図のとおり、樋は三か所で断たれ、沢の上流には堰が築かれた。夜討ちの降り口三つには、笹を刈って伏せが置かれた。",
+    "七日目の朝、城の塀の上に人が立たなくなった。水である。八日目、城は焼け、丘は上杉のものになった。山形の城下では、町に火が放たれる支度が始まった。",
+    "{kanetsugu}は丘の上から山形を見下ろして言った。「早う落ちた。……早う落ちたで、まだ上方の便りが来ぬうちじゃ」"
+   ],
+   "effects": [
+    {
+     "flag": "h_hs_fall"
+    },
+    {
+     "fame": 7
+    },
+    {
+     "rep": "uesugi",
+     "n": 12
+    },
+    {
+     "rep": "mogami",
+     "n": -10
+    },
+    {
+     "xp": "letters",
+     "n": 3
+    },
+    {
+     "note": "長谷堂の水の手を断たせ、城を八日で落とさせた。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s5ng": {
+   "speaker": "kanetsugu",
+   "text": [
+    "図は受け取られたが、堰を築く人手が足りなかった。「堀を埋めよ。それが先じゃ」と{kanetsugu}は言った。"
+   ],
+   "next": "s6"
+  },
+  "s6": {
+   "at": {
+    "place": "yamagata"
+   },
+   "goal": "長谷堂の囲みの行方を待つ",
+   "wait": {
+    "days": 6
+   },
+   "speaker": "hyakusho",
+   "art": "war",
+   "text": [
+    "稲は刈られぬまま、踏み倒されて泥になった。{hyakusho}は丘を見上げて言った。「上方で大きな戦があったそうです。どっちが勝ったか、まだ誰も知りません」"
+   ],
+   "next": "aftergo"
+  },
+  "aftergo": {
+   "at": {
+    "place": "yamagata"
+   },
+   "goal": "長谷堂の囲みの終わりを見届ける",
+   "wait": {
+    "settled": "hasedo"
+   },
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "hs_hold"
+     },
+     "next": "hold"
+    },
+    {
+     "if": {
+      "branch": "hs_fall"
+     },
+     "next": "fall"
+    },
+    {
+     "next": "s7"
+    }
+   ]
+  },
+  "hold": {
+   "speaker": "josho",
+   "art": "war",
+   "text": [
+    "半月を過ぎ、二十日を過ぎても、城は落ちなかった。囲みの陣では夜ごとに死人が出て、朝ごとに柵が足りなくなった。",
+    "便りが来たのは、ある朝だった。上方で西が敗けた。{kanetsugu}は即日、囲みを解いた。自ら殿軍に立ち、追い討ちを三度返しながら米沢へ退いていった。",
+    "{josho}は焼け残った塀に腰を下ろして笑った。「千で二万を二十日止めた。……わしらは、何も取らなんだがな」"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hs_hold"
+    },
+    {
+     "unflag": "h_hs_fall"
+    },
+    {
+     "unflag": "h_hs_water"
+    },
+    {
+     "unflag": "h_hs_mogami"
+    },
+    {
+     "unflag": "h_hs_uesugi"
+    },
+    {
+     "fame": 10
+    },
+    {
+     "favor": 12
+    },
+    {
+     "money": 220
+    },
+    {
+     "rep": "mogami",
+     "n": 12
+    },
+    {
+     "note": "長谷堂を二十日持たせ、上杉の囲みを解かせた。"
+    }
+   ],
+   "end": "千で止めた二十日"
+  },
+  "fall": {
+   "speaker": "kanetsugu",
+   "art": "war",
+   "text": [
+    "長谷堂は八日で落ちた。山形の城下は焼かれ、{yoshiaki}は城に籠った。出羽の南半分が、ひと月のうちに上杉の手に入った。",
+    "そこへ便りが来た。上方で西が敗けた。取ったばかりの国を抱えたまま、{kanetsugu}はしばらく動かなかった。",
+    "「早う勝ちすぎたかもしれぬ」と、兜を脱いでつぶやいたという。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hs_hold"
+    },
+    {
+     "unflag": "h_hs_fall"
+    },
+    {
+     "unflag": "h_hs_water"
+    },
+    {
+     "unflag": "h_hs_mogami"
+    },
+    {
+     "unflag": "h_hs_uesugi"
+    },
+    {
+     "fame": 8
+    },
+    {
+     "money": 260
+    },
+    {
+     "rep": "uesugi",
+     "n": 12
+    },
+    {
+     "note": "長谷堂を八日で落とさせ、出羽の南を上杉に取らせた。"
+    }
+   ],
+   "end": "早すぎた勝ち"
+  },
+  "s7": {
+   "at": {
+    "place": "yamagata"
+   },
+   "goal": "長谷堂の囲みの終わりを見届ける",
+   "wait": {
+    "fired": "hasedo"
+   },
+   "speaker": "hyakusho",
+   "art": "war",
+   "text": [
+    "長谷堂は半月持ちこたえた。そして、落ちる前に囲みのほうが解けた。上方で西軍が敗れたと知った{kanetsugu}が、撤退を決めたのである。",
+    "退き際は見事だった。自ら殿軍に立ち、追う最上勢を三度返して、二万をほとんど損なわずに米沢へ引き上げたという。",
+    "{hyakusho}は泥になった田を見ていた。「勝った負けたは、上方で決まったんですねえ。……うちの稲は、ここで決まったのに」"
+   ],
+   "choices": [
+    {
+     "label": "泥に倒れた稲を、在所の者と起こして回る",
+     "next": "end_rice"
+    },
+    {
+     "label": "退く上杉勢の殿軍を、丘の上から見届ける",
+     "next": "end_rear"
+    },
+    {
+     "label": "城に残った死人を数え、名を書き留める",
+     "if": {
+      "flag": "h_hs_mogami"
+     },
+     "next": "end_count"
+    },
+    {
+     "label": "米沢まで退く列に加わる",
+     "if": {
+      "flag": "h_hs_uesugi"
+     },
+     "next": "end_back"
+    }
+   ]
+  },
+  "end_rice": {
+   "text": [
+    "踏み倒された稲は、半分は起こせば実った。{player}は在所の者と三日、泥の中を這って稲を起こした。腰が立たなくなったが、村の者は粟の飯を分けてくれた。",
+    "「戦は半月、田は一年でございます」と{hyakusho}は言った。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hs_hold"
+    },
+    {
+     "unflag": "h_hs_fall"
+    },
+    {
+     "unflag": "h_hs_water"
+    },
+    {
+     "unflag": "h_hs_mogami"
+    },
+    {
+     "unflag": "h_hs_uesugi"
+    },
+    {
+     "fame": 3
+    },
+    {
+     "note": "長谷堂の囲みの後、泥に倒れた稲を在所の者と起こした。"
+    }
+   ],
+   "end": "戦は半月、田は一年"
+  },
+  "end_rear": {
+   "text": [
+    "丘の上から見ていると、退く二万の列の最後尾で、何度も馬が返した。追う側が近づくたびに、少数が立ち止まって向き直り、追い手が止まると、また歩き出す。",
+    "「あれが殿軍というものか」と、隣で見ていた兵が言った。負け戦の退き口ほど、将の腕が見えるものはない。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hs_hold"
+    },
+    {
+     "unflag": "h_hs_fall"
+    },
+    {
+     "unflag": "h_hs_water"
+    },
+    {
+     "unflag": "h_hs_mogami"
+    },
+    {
+     "unflag": "h_hs_uesugi"
+    },
+    {
+     "fame": 4
+    },
+    {
+     "xp": "blade",
+     "n": 2
+    },
+    {
+     "note": "長谷堂から退く上杉勢の殿軍を見届けた。"
+    }
+   ],
+   "end": "返す馬"
+  },
+  "end_count": {
+   "text": [
+    "城に残った死人は、城兵が二百と少し、囲み方が——数え切れなかった。{player}は城兵の名を書き留め、囲み方は人数だけを書いた。紙の上では、名のある死と、数の死に分かれた。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hs_hold"
+    },
+    {
+     "unflag": "h_hs_fall"
+    },
+    {
+     "unflag": "h_hs_water"
+    },
+    {
+     "unflag": "h_hs_mogami"
+    },
+    {
+     "unflag": "h_hs_uesugi"
+    },
+    {
+     "fame": 3
+    },
+    {
+     "xp": "letters",
+     "n": 2
+    },
+    {
+     "note": "長谷堂の死者を数え、城兵の名を書き留めた。"
+    }
+   ],
+   "end": "名のある死と数の死"
+  },
+  "end_back": {
+   "text": [
+    "米沢へ退く列は、負け戦の列に見えなかった。隊伍が崩れず、荷も捨てていない。{player}は人足として最後まで荷を担いだ。米沢の門をくぐるとき、城下の者が湯を配って迎えた。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hs_hold"
+    },
+    {
+     "unflag": "h_hs_fall"
+    },
+    {
+     "unflag": "h_hs_water"
+    },
+    {
+     "unflag": "h_hs_mogami"
+    },
+    {
+     "unflag": "h_hs_uesugi"
+    },
+    {
+     "fame": 2
+    },
+    {
+     "money": 100
+    },
+    {
+     "rep": "uesugi",
+     "n": 5
+    },
+    {
+     "note": "長谷堂から米沢へ退く上杉勢の列に加わった。"
+    }
+   ],
+   "end": "崩れぬ列"
+  },
+  "late": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "hs_hold"
+     },
+     "next": "hold"
+    },
+    {
+     "if": {
+      "branch": "hs_fall"
+     },
+     "next": "fall"
+    },
+    {
+     "next": "late_rec"
+    }
+   ]
+  },
+  "late_rec": {
+   "text": [
+    "旅の途中で噂を聞いた。出羽の長谷堂城が上杉の二万に囲まれて半月持ちこたえ、関ヶ原の報せを聞いた直江兼続が兵を引いたという。",
+    "「退き口が見事だったそうだ」と、語る者は口を揃えた。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_hs_hold"
+    },
+    {
+     "unflag": "h_hs_fall"
+    },
+    {
+     "unflag": "h_hs_water"
+    },
+    {
+     "unflag": "h_hs_mogami"
+    },
+    {
+     "unflag": "h_hs_uesugi"
+    },
+    {
+     "note": "長谷堂の囲みが解かれたと聞いた。"
+    }
+   ],
+   "end": "間に合わなかった"
+  }
+ },
+ "branches": [
+  {
+   "id": "hs_hold",
+   "event": "hasedo",
+   "order": 1,
+   "why": "主人公が長谷堂の水の手を守り、夜討ちの道を替え続けた",
+   "when": {
+    "flag": "h_hs_hold"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "長谷堂城の戦い。水の手を埋め替え、夜討ちの道を毎晩替えた{r_mogami}の千は、{r_uesugi}の二万を二十日止めた。関ヶ原の報せを聞いた[[p:直江兼続]]は、自ら殿軍に立って退いた。",
+    "do": [
+     [
+      "battle",
+      "hasedo"
+     ],
+     [
+      "add",
+      "mogami",
+      "prestige",
+      10
+     ],
+     [
+      "add",
+      "uesugi",
+      "prestige",
+      -5
+     ]
+    ],
+    "imp": 2,
+    "at": "yamagata"
+   }
+  },
+  {
+   "id": "hs_fall",
+   "event": "hasedo",
+   "order": 2,
+   "why": "主人公が長谷堂の水の手を上杉方に売った",
+   "when": {
+    "flag": "h_hs_fall"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "長谷堂城の戦い。水の手を断たれた城は八日で落ち、{r_uesugi}は山形の城下を焼いて出羽の南を押さえた。関ヶ原の報せが届いたのは、その後だった。",
+    "do": [
+     [
+      "battle",
+      "hasedo"
+     ],
+     [
+      "cede",
+      "*",
+      "uesugi",
+      [
+       "yamagata"
+      ]
+     ],
+     [
+      "add",
+      "uesugi",
+      "prestige",
+      10
+     ],
+     [
+      "add",
+      "mogami",
+      "prestige",
+      -12
+     ]
+    ],
+    "imp": 2,
+    "at": "yamagata"
+   }
+  }
+ ]
+}

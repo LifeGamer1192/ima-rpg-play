@@ -1,0 +1,850 @@
+{
+ "format": "ima-rpg-story",
+ "version": 1,
+ "id": "sg_h_tensho_jingo",
+ "kind": "history",
+ "title": "主のない国",
+ "lore": {
+  "title": "主のない国（天正壬午の乱／三河物語・加沢記ほか）",
+  "text": [
+   "天正十年（1582年）、本能寺の変で織田の支配が崩れると、旧武田領の甲斐・信濃・上野は主のない国になった。",
+   "徳川・北条・上杉が入り乱れて争い、和議の末に甲斐と信濃の多くは徳川、上野は北条、北信濃は上杉に帰した。",
+   "この年、真田昌幸は三度主を替え、沼田を手放さなかった。国を決めたのは大名ではなく、どちらにつくかを選んだ在地の侍たちだった。"
+  ]
+ },
+ "era": "sengoku",
+ "event": "tensho_jingo",
+ "lead": 14,
+ "before": [
+  "s1",
+  "s2tokugawa",
+  "s2sanada",
+  "s3",
+  "s3seal",
+  "s3ng",
+  "s3to",
+  "s4",
+  "s4kai",
+  "s4ng",
+  "s5",
+  "s5numata",
+  "s5ng",
+  "s6"
+ ],
+ "onFired": "late",
+ "cast": {
+  "kofu": {
+   "scnPlace": "kofu"
+  },
+  "ueda": {
+   "scnPlace": "ueda"
+  },
+  "takato": {
+   "scnPlace": "takato"
+  },
+  "tokugawa": {
+   "scnRealm": "tokugawa"
+  },
+  "hojo": {
+   "scnRealm": "hojo"
+  },
+  "uesugi": {
+   "scnRealm": "uesugi"
+  },
+  "ieyasu": {
+   "person": "ruler:tokugawa"
+  },
+  "ujinao": {
+   "person": "ruler:hojo"
+  },
+  "masayuki": {
+   "scnPerson": "真田昌幸"
+  },
+  "naomasa": {
+   "scnPerson": "井伊直政"
+  },
+  "kanetsugu": {
+   "scnPerson": "直江兼続"
+  },
+  "jizamurai": {
+   "npc": "甲斐の地侍",
+   "sex": "m"
+  },
+  "onna": {
+   "npc": "武田の遺臣の妻",
+   "sex": "f"
+  }
+ },
+ "start": "s1",
+ "scenes": {
+  "s1": {
+   "at": {
+    "place": "kofu",
+    "building": "inn"
+   },
+   "goal": "{kofu}の旅籠で、国の有様を聞く",
+   "speaker": "jizamurai",
+   "art": "inn",
+   "text": [
+    "{kofu}の町は焼けた跡のまま夏を迎え、代官の屋敷には誰もいなかった。武田が滅び、織田が入り、その織田の主が京で死んだ。三月のうちに、国は二度主を失った。",
+    "{jizamurai}は刀を膝に置いて座っていた。「わしらは甲斐の地侍よ。武田に仕えて、織田に仕えて、今は誰にも仕えておらぬ。……今年は、わしらが主を選ぶ年だ」",
+    "「三河の{ieyasu}様の手の者が、国衆を集めておる。小田原の{ujinao}様も人を出した。信濃の{masayuki}様は——あれは、どちらにもつくし、どちらも捨てる」"
+   ],
+   "choices": [
+    {
+     "label": "{tokugawa}の手の者に加わり、甲斐の国衆をまとめる",
+     "effects": [
+      {
+       "flag": "h_tj_tokugawa"
+      },
+      {
+       "note": "徳川の手の者に加わり、甲斐の国衆をまとめる役についた。"
+      }
+     ],
+     "next": "s2tokugawa"
+    },
+    {
+     "label": "信濃へ行き、{masayuki}の下につく",
+     "effects": [
+      {
+       "flag": "h_tj_sanada"
+      },
+      {
+       "note": "信濃の真田昌幸の下についた。"
+      }
+     ],
+     "next": "s2sanada"
+    }
+   ]
+  },
+  "s2tokugawa": {
+   "at": {
+    "place": "kofu",
+    "building": "barracks"
+   },
+   "goal": "{kofu}の陣で{naomasa}に会う",
+   "speaker": "naomasa",
+   "art": "camp",
+   "text": [
+    "若神子の尾根に、北条の旗が雲のように並んでいた。四万を超えるという。こちらは八千。谷ひとつ隔てて、睨み合ったまま夏が過ぎようとしていた。",
+    "若い{naomasa}が、武田の赤備えをそのまま引き継いだ隊を率いていた。「数は向こうが五倍だ。だが、ここの山と水を知っておるのは甲斐の者よ。甲斐の者がどちらを向くかで決まる」",
+    "「お主は国衆を回れ。頭を下げてでもよい。斬り合うより、判を集めるほうが効く」"
+   ],
+   "next": "s3"
+  },
+  "s2sanada": {
+   "at": {
+    "place": "ueda",
+    "building": "palace"
+   },
+   "goal": "{ueda}で{masayuki}に会う",
+   "speaker": "masayuki",
+   "art": "court",
+   "text": [
+    "{ueda}の館で、{masayuki}は三通の書状を扇の形に並べて見ていた。上杉のもの、北条のもの、徳川のもの。どれにも返事を書いたばかりだという。",
+    "「わしは今年、三度主を替える。笑うか」{masayuki}は言った。「小国の侍は、主を選べねば死ぬ。選び続けることが、わしの戦だ」",
+    "「ひとつだけ替えられぬものがある。沼田よ。上野の沼田は、誰に何を言われても渡さぬ。あれを握っておるから、どの大名もわしを欲しがる」"
+   ],
+   "next": "s3"
+  },
+  "s3": {
+   "at": {
+    "place": "kofu",
+    "building": "house"
+   },
+   "goal": "甲斐の在所を回り、国衆の心を測る",
+   "speaker": "onna",
+   "art": "road",
+   "text": [
+    "{player}は在所を回った。どの家にも、武田の頃の具足が納屋に吊るしてある。主を失った侍は、田を打ちながら次の旗を待っていた。",
+    "ある家で、{onna}が茶を出して言った。「去年、織田様の兵が在所を焼きました。武田に仕えた者を探して。……甲斐の者が織田を恨んでおるのは、誰でも知っております。知らぬのは、よその国の殿様だけ」",
+    "「小田原は、焼いた者の味方をした国です。三河は、武田の家来を拾うてくれました。それだけのことでございます」"
+   ],
+   "choices": [
+    {
+     "label": "在所の恨みと望みを書き取り、国衆の名と判をまとめる",
+     "check": {
+      "skill": "letters",
+      "dc": 30,
+      "win": "s3seal",
+      "lose": "s3ng"
+     }
+    },
+    {
+     "label": "国衆の寄合に出て、酒を持ち込んで話を聞く",
+     "check": {
+      "skill": "speech",
+      "dc": 30,
+      "win": "s3seal",
+      "lose": "s3ng"
+     }
+    },
+    {
+     "label": "聞くだけ聞いて、書き留めない",
+     "next": "s3ng"
+    }
+   ]
+  },
+  "s3seal": {
+   "text": [
+    "{player}は巻紙を一本持ち歩いた。在所を一つ回るごとに、名と判が増えていく。どの家が何を欲しがっているかも書き添えた。安堵の判、年貢の軽減、焼かれた社の再建。",
+    "巻紙が三尺を越えたころ、それは願い書であると同時に、甲斐一国の地図になっていた。"
+   ],
+   "effects": [
+    {
+     "flag": "h_tj_seal"
+    },
+    {
+     "xp": "letters",
+     "n": 3
+    },
+    {
+     "note": "甲斐の国衆の名と判、そして在所の願いを一本の巻紙にまとめた。"
+    }
+   ],
+   "next": "s3to"
+  },
+  "s3ng": {
+   "text": [
+    "どの家でも茶は出た。だが、判を押す者はいなかった。「どちらが勝つか見えてからで、ようございましょう」"
+   ],
+   "next": "s3to"
+  },
+  "s3to": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "flag": "h_tj_tokugawa"
+     },
+     "next": "s4"
+    },
+    {
+     "next": "s5"
+    }
+   ]
+  },
+  "s4": {
+   "at": {
+    "place": "kofu",
+    "building": "barracks"
+   },
+   "goal": "{kofu}の陣で{naomasa}に国衆の判を示す",
+   "speaker": "naomasa",
+   "art": "camp",
+   "text": [
+    "睨み合いは三月に及んだ。兵糧が細り、陣では病が出はじめている。北条は数で押し切るのを待っており、こちらは待つしかない。",
+    "{naomasa}が地図を叩いた。「このまま冬になれば、甲斐の者は数の多いほうへ靡く。何か要る」"
+   ],
+   "choices": [
+    {
+     "label": "陣の守りを固め、睨み合いを続ける",
+     "next": "s6"
+    },
+    {
+     "label": "巻紙を差し出し、国衆の願いを一つずつ安堵させて味方に組み込む",
+     "if": {
+      "flag": "h_tj_seal"
+     },
+     "turn": true,
+     "guide": "甲斐の者が味方なら、数は要らぬ",
+     "check": {
+      "skill": "speech",
+      "dc": 38,
+      "win": "s4kai",
+      "lose": "s4ng"
+     }
+    },
+    {
+     "label": "北条の兵糧の道を、甲斐の者の案内で断つ",
+     "turn": true,
+     "guide": "山の道は、甲斐の者しか知らぬ",
+     "check": {
+      "skill": "stealth",
+      "dc": 36,
+      "win": "s4kai",
+      "lose": "s4ng"
+     }
+    }
+   ]
+  },
+  "s4kai": {
+   "speaker": "naomasa",
+   "art": "camp",
+   "text": [
+    "{player}の巻紙は、そのまま安堵状の下書きになった。焼かれた社の再建、年貢の三年の免除、武田の頃の知行の確認。判を押した家が、次の日には道案内に立った。",
+    "北条の兵糧を運ぶ列は、名のない山道で待ち伏せされた。道を知る者が付いた軍と、知らぬ者の軍では、同じ山が別の山になる。",
+    "霜の降りる頃、北条は和を申し入れてきた。{naomasa}は巻紙を丸めて{player}に返した。「五倍の兵に、判で勝ったな」"
+   ],
+   "effects": [
+    {
+     "flag": "h_tj_kai"
+    },
+    {
+     "fame": 8
+    },
+    {
+     "favor": 10
+    },
+    {
+     "rep": "tokugawa",
+     "n": 12
+    },
+    {
+     "xp": "speech",
+     "n": 3
+    },
+    {
+     "note": "甲斐の国衆を判で味方に組み込み、北条の兵糧の道を断たせた。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s4ng": {
+   "speaker": "naomasa",
+   "text": [
+    "「紙では矢は止まらぬ」{naomasa}は地図から目を上げなかった。睨み合いは、そのまま秋の終わりまで続いた。"
+   ],
+   "next": "s6"
+  },
+  "s5": {
+   "at": {
+    "place": "ueda",
+    "building": "palace"
+   },
+   "goal": "{ueda}で、沼田の始末を談じる",
+   "speaker": "masayuki",
+   "art": "court",
+   "text": [
+    "和議の話が動きはじめた。甲斐と信濃は徳川、上野は北条——そういう線が引かれようとしている。上野の沼田は、その線の向こうに落ちる。",
+    "{masayuki}は扇で膝を叩いた。「沼田を渡せば、真田は信濃の小さな国人に戻る。渡さねば、三家を敵に回す。……どちらも死に筋よ。だから、三つ目を探す」"
+   ],
+   "choices": [
+    {
+     "label": "{masayuki}の言うとおり、沼田を渡す支度をする",
+     "next": "s6"
+    },
+    {
+     "label": "沼田の国衆と寺社に起請文を書かせ、「地下人が渡すのを拒む」形を作る",
+     "if": {
+      "flag": "h_tj_seal"
+     },
+     "turn": true,
+     "guide": "大名が渡しても、在所が受け取らねば渡らぬ",
+     "check": {
+      "skill": "letters",
+      "dc": 38,
+      "win": "s5numata",
+      "lose": "s5ng"
+     }
+    },
+    {
+     "label": "越後の{kanetsugu}に通じ、北信濃の線を動かして沼田を外させる",
+     "turn": true,
+     "guide": "線を引き直させれば、沼田は残る",
+     "check": {
+      "skill": "speech",
+      "dc": 40,
+      "win": "s5numata",
+      "lose": "s5ng"
+     }
+    }
+   ]
+  },
+  "s5numata": {
+   "speaker": "masayuki",
+   "art": "court",
+   "text": [
+    "{player}は沼田に入り、国衆と寺と村の名主に一通ずつ書かせた。「真田の他に主を持たず」。三十八通の起請文は、綴じると一冊の本になった。",
+    "和議の場にその一冊が出されたとき、使者は困った顔をした。大名が決めた線を、在所が受け取らぬのである。兵を入れれば、上野でまた戦になる。北条は、それを飲み込むほかなかった。",
+    "{masayuki}は本をぱらぱらとめくって笑った。「主を三度替えて、土地は一度も替えなんだ。これでよい」"
+   ],
+   "effects": [
+    {
+     "flag": "h_tj_numata"
+    },
+    {
+     "fame": 8
+    },
+    {
+     "money": 150
+    },
+    {
+     "rep": "hojo",
+     "n": -8
+    },
+    {
+     "xp": "letters",
+     "n": 3
+    },
+    {
+     "note": "沼田の国衆と寺社に起請文を書かせ、沼田を真田に残した。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s5ng": {
+   "text": [
+    "沼田の国衆は、どちらが勝つか分からぬうちは判を押さなかった。{player}は手ぶらで{ueda}に戻った。{masayuki}は何も言わず、次の書状を書きはじめた。"
+   ],
+   "next": "s6"
+  },
+  "s6": {
+   "at": {
+    "place": "kofu"
+   },
+   "goal": "{kofu}で和議の行方を待つ",
+   "wait": {
+    "days": 7
+   },
+   "speaker": "jizamurai",
+   "art": "camp",
+   "text": [
+    "霜が降り、山の木が裸になった。どの陣でも、誰も斬り合わぬまま兵が減っていく。{jizamurai}が白い息を吐いて言った。「そろそろ、話がつく。……わしらの頭越しにな」"
+   ],
+   "next": "aftergo"
+  },
+  "aftergo": {
+   "at": {
+    "place": "kofu"
+   },
+   "goal": "旧武田領の分け方を見届ける",
+   "wait": {
+    "settled": "tensho_jingo"
+   },
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "tj_kai"
+     },
+     "next": "kai"
+    },
+    {
+     "if": {
+      "branch": "tj_numata"
+     },
+     "next": "numata"
+    },
+    {
+     "next": "s7"
+    }
+   ]
+  },
+  "kai": {
+   "speaker": "naomasa",
+   "art": "court",
+   "text": [
+    "和議は結ばれた。甲斐と信濃は徳川、北信濃は上杉。上野も、守りきった城の分だけ徳川の手に残った。北条は五倍の兵を連れて、得るところ少なく小田原へ帰っていった。",
+    "安堵状は、{player}の巻紙の順に出された。焼かれた社に柱が立ち、納屋の具足が蔵から下ろされた。",
+    "{naomasa}は馬上から言った。「国を取るのは兵ではない。国に住む者だ。……甲斐で学んだわ」"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tj_kai"
+    },
+    {
+     "unflag": "h_tj_numata"
+    },
+    {
+     "unflag": "h_tj_seal"
+    },
+    {
+     "unflag": "h_tj_tokugawa"
+    },
+    {
+     "unflag": "h_tj_sanada"
+    },
+    {
+     "fame": 10
+    },
+    {
+     "favor": 12
+    },
+    {
+     "money": 250
+    },
+    {
+     "rep": "tokugawa",
+     "n": 12
+    },
+    {
+     "note": "甲斐の国衆をまとめ、旧武田領の多くを徳川に帰させた。"
+    }
+   ],
+   "end": "判で勝った国"
+  },
+  "numata": {
+   "speaker": "masayuki",
+   "art": "court",
+   "text": [
+    "和議で、甲斐と信濃は徳川、北信濃は上杉に帰した。上野は北条——のはずだった。沼田だけが、線の外に残った。",
+    "三十八通の起請文は、真田の蔵に納められた。{masayuki}は{player}に盃を差した。「大名は紙に判を押す。地下人も紙に判を押す。どちらの紙が強いか、小田原は知らなんだな」",
+    "この沼田が、数年後にまた戦の種になることを、このときはまだ誰も知らない。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tj_kai"
+    },
+    {
+     "unflag": "h_tj_numata"
+    },
+    {
+     "unflag": "h_tj_seal"
+    },
+    {
+     "unflag": "h_tj_tokugawa"
+    },
+    {
+     "unflag": "h_tj_sanada"
+    },
+    {
+     "fame": 9
+    },
+    {
+     "money": 200
+    },
+    {
+     "rep": "hojo",
+     "n": -10
+    },
+    {
+     "note": "沼田を真田に残し、和議の線を曲げさせた。"
+    }
+   ],
+   "end": "線の外に残った沼田"
+  },
+  "s7": {
+   "at": {
+    "place": "kofu"
+   },
+   "goal": "旧武田領の分け方を見届ける",
+   "wait": {
+    "fired": "tensho_jingo"
+   },
+   "speaker": "jizamurai",
+   "art": "court",
+   "text": [
+    "和議が結ばれた。甲斐と信濃の多くは徳川、上野は北条、北信濃は上杉。斬り合いらしい斬り合いもないまま、国の色が塗り替えられた。",
+    "{jizamurai}は巻紙も判も持たぬまま、新しい旗の下に名を書きに行った。「選んだのではない。選ばれたのでもない。……ただ、残っただけよ」"
+   ],
+   "choices": [
+    {
+     "label": "新しい主の下で、武田の頃の知行の安堵を願い出る",
+     "check": {
+      "skill": "letters",
+      "dc": 26,
+      "win": "end_ando",
+      "lose": "end_ando_ng"
+     }
+    },
+    {
+     "label": "武田の遺臣を集めて、新しい主の隊に入る口をきく",
+     "next": "end_akazonae"
+    },
+    {
+     "label": "焼けた社の再建を、在所の者と始める",
+     "next": "end_shrine"
+    },
+    {
+     "label": "主を持たぬまま、国を出る",
+     "next": "end_leave"
+    }
+   ]
+  },
+  "end_ando": {
+   "text": [
+    "願い書は三度突き返され、四度目に通った。知行は半分になったが、家は残った。{player}の名が記された安堵状は、在所の者には羨まれ、同じ武田の遺臣には恨まれた。",
+    "「半分でも、紙があるだけましだ」と、判をもらえなかった男が言った。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tj_kai"
+    },
+    {
+     "unflag": "h_tj_numata"
+    },
+    {
+     "unflag": "h_tj_seal"
+    },
+    {
+     "unflag": "h_tj_tokugawa"
+    },
+    {
+     "unflag": "h_tj_sanada"
+    },
+    {
+     "fame": 3
+    },
+    {
+     "money": 120
+    },
+    {
+     "note": "旧武田領の分け直しで、知行の半分を安堵された。"
+    }
+   ],
+   "end": "半分の安堵状"
+  },
+  "end_ando_ng": {
+   "text": [
+    "願い書は読まれもしなかった。「武田の知行は武田のもの。武田はもうない」と役人は言った。納屋の具足は、売って米に替えた。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tj_kai"
+    },
+    {
+     "unflag": "h_tj_numata"
+    },
+    {
+     "unflag": "h_tj_seal"
+    },
+    {
+     "unflag": "h_tj_tokugawa"
+    },
+    {
+     "unflag": "h_tj_sanada"
+    },
+    {
+     "money": 60
+    },
+    {
+     "note": "旧武田領の分け直しで、知行を失った。"
+    }
+   ],
+   "end": "売った具足"
+  },
+  "end_akazonae": {
+   "text": [
+    "{player}は在所を回って、まだ戦える武田の遺臣を三十人集めた。赤い具足を揃えて並ぶと、新しい主の若い将が目を丸くした。彼らは隊ごと召し抱えられ、{player}はその口ききとして礼を受けた。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tj_kai"
+    },
+    {
+     "unflag": "h_tj_numata"
+    },
+    {
+     "unflag": "h_tj_seal"
+    },
+    {
+     "unflag": "h_tj_tokugawa"
+    },
+    {
+     "unflag": "h_tj_sanada"
+    },
+    {
+     "fame": 5
+    },
+    {
+     "favor": 6
+    },
+    {
+     "money": 150
+    },
+    {
+     "note": "武田の遺臣を集め、新しい主の隊に入れた。"
+    }
+   ],
+   "end": "赤い具足の列"
+  },
+  "end_shrine": {
+   "text": [
+    "焼けた社の柱を、在所の者と一緒に立てた。銭にはならなかったが、村の者は{player}に一番よい席で粥を食わせた。「主は替わっても、氏神は替わらぬでな」"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tj_kai"
+    },
+    {
+     "unflag": "h_tj_numata"
+    },
+    {
+     "unflag": "h_tj_seal"
+    },
+    {
+     "unflag": "h_tj_tokugawa"
+    },
+    {
+     "unflag": "h_tj_sanada"
+    },
+    {
+     "fame": 4
+    },
+    {
+     "note": "焼けた社の再建を在所の者と始めた。"
+    }
+   ],
+   "end": "替わらぬ氏神"
+  },
+  "end_leave": {
+   "text": [
+    "{player}は甲斐を出た。峠の上から振り返ると、新しい旗が三つの谷に立っていた。主のない国は、半年で終わった。次に主を失うのは、どこの国だろうか。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tj_kai"
+    },
+    {
+     "unflag": "h_tj_numata"
+    },
+    {
+     "unflag": "h_tj_seal"
+    },
+    {
+     "unflag": "h_tj_tokugawa"
+    },
+    {
+     "unflag": "h_tj_sanada"
+    },
+    {
+     "note": "主の替わった甲斐を出た。"
+    }
+   ],
+   "end": "半年の無主"
+  },
+  "late": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "tj_kai"
+     },
+     "next": "kai"
+    },
+    {
+     "if": {
+      "branch": "tj_numata"
+     },
+     "next": "numata"
+    },
+    {
+     "next": "late_rec"
+    }
+   ]
+  },
+  "late_rec": {
+   "text": [
+    "旅の途中で噂を聞いた。主を失った武田の旧領を徳川・北条・上杉が奪い合い、和議の末に甲斐と信濃は徳川、上野は北条、北信濃は上杉に帰したという。",
+    "「信濃の真田という者は、一年に三度主を替えたそうだ」と、旅籠の客が笑った。誰も、笑いきれなかった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tj_kai"
+    },
+    {
+     "unflag": "h_tj_numata"
+    },
+    {
+     "unflag": "h_tj_seal"
+    },
+    {
+     "unflag": "h_tj_tokugawa"
+    },
+    {
+     "unflag": "h_tj_sanada"
+    },
+    {
+     "note": "旧武田領が徳川・北条・上杉に分けられたと聞いた。"
+    }
+   ],
+   "end": "間に合わなかった"
+  }
+ },
+ "branches": [
+  {
+   "id": "tj_kai",
+   "event": "tensho_jingo",
+   "order": 1,
+   "why": "主人公が甲斐の国衆を判で徳川方にまとめた",
+   "when": {
+    "flag": "h_tj_kai"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "天正壬午の乱。甲斐の国衆がことごとく{r_tokugawa}に味方し、山道を知る者に兵糧を断たれた{r_hojo}は得るところなく退いた。和議で甲斐・信濃に加えて上野の一部も徳川に帰した。",
+    "do": [
+     [
+      "cede",
+      "*",
+      "tokugawa",
+      [
+       "kofu",
+       "fukashi",
+       "takato",
+       "iida",
+       "ueda",
+       "minowa"
+      ]
+     ],
+     [
+      "cede",
+      "*",
+      "uesugi",
+      [
+       "kaizu"
+      ]
+     ],
+     [
+      "add",
+      "tokugawa",
+      "prestige",
+      10
+     ],
+     [
+      "add",
+      "hojo",
+      "prestige",
+      -10
+     ]
+    ],
+    "imp": 2,
+    "at": "kofu"
+   }
+  },
+  {
+   "id": "tj_numata",
+   "event": "tensho_jingo",
+   "order": 2,
+   "why": "主人公が沼田の国衆に起請文を書かせ、沼田を真田に残した",
+   "when": {
+    "flag": "h_tj_numata"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "天正壬午の乱。和議で甲斐と信濃の多くは{r_tokugawa}に、北信濃は{r_uesugi}に帰したが、上野の沼田は在地の起請文に阻まれて{r_hojo}の手に渡らなかった。",
+    "do": [
+     [
+      "cede",
+      "*",
+      "tokugawa",
+      [
+       "kofu",
+       "fukashi",
+       "takato",
+       "iida",
+       "ueda"
+      ]
+     ],
+     [
+      "cede",
+      "*",
+      "uesugi",
+      [
+       "kaizu"
+      ]
+     ],
+     [
+      "add",
+      "hojo",
+      "prestige",
+      -8
+     ]
+    ],
+    "imp": 2,
+    "at": "kofu"
+   }
+  }
+ ]
+}

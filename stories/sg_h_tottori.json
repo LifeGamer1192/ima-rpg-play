@@ -1,0 +1,814 @@
+{
+ "format": "ima-rpg-story",
+ "version": 1,
+ "id": "sg_h_tottori",
+ "kind": "history",
+ "title": "米を買う戦",
+ "lore": {
+  "title": "米を買う戦（信長公記・陰徳太平記ほか）",
+  "text": [
+   "天正九年（1581年）、羽柴秀吉は因幡の米を相場の倍で買い占めたうえで鳥取城を囲んだ。城は自ら蔵を売り払っていた。",
+   "囲みは四か月に及び、城兵は馬を食い、やがて人の肉にまで手を出したと記録は伝える。城将の吉川経家は、兵の助命と引き換えに腹を切った。",
+   "刀を一度も合わせずに、米だけで城を落とした戦だった。"
+  ]
+ },
+ "era": "sengoku",
+ "event": "tottori",
+ "lead": 12,
+ "before": [
+  "s1",
+  "s2oda",
+  "s2castle",
+  "s3",
+  "s3ledger",
+  "s3ng",
+  "s3to",
+  "s4",
+  "s4buy",
+  "s4ng",
+  "s5",
+  "s5rice",
+  "s5ng",
+  "s6"
+ ],
+ "onFired": "late",
+ "cast": {
+  "tottori": {
+   "scnPlace": "tottori"
+  },
+  "himeji": {
+   "scnPlace": "himeji"
+  },
+  "oda": {
+   "scnRealm": "oda"
+  },
+  "mori": {
+   "scnRealm": "mori"
+  },
+  "nobunaga": {
+   "person": "ruler:oda"
+  },
+  "kanbei": {
+   "scnPerson": "黒田官兵衛"
+  },
+  "motoharu": {
+   "scnPerson": "吉川元春"
+  },
+  "bugyo": {
+   "npc": "城方の兵糧奉行",
+   "sex": "m"
+  },
+  "toiya": {
+   "npc": "因幡の米問屋",
+   "sex": "f"
+  }
+ },
+ "start": "s1",
+ "scenes": {
+  "s1": {
+   "at": {
+    "place": "tottori",
+    "building": "market"
+   },
+   "goal": "{tottori}の市で米の値を聞く",
+   "speaker": "toiya",
+   "art": "trade",
+   "text": [
+    "{tottori}の米市は、祭りのような騒ぎだった。買い手が次々に現れ、値が上がり、また上がる。去年の倍だという。",
+    "{toiya}は算盤を弾きながら言った。「若狭から来た船が、ありったけ買うて行く。銭は現で、値は言い値。……こんな買い方があるものかね」",
+    "「城の蔵からも出ておるよ。城代様が、高いうちに売って新米で買い戻せと仰せだとか。……お前さん、どっちで働く。買い手の荷方か、城の蔵方か」"
+   ],
+   "choices": [
+    {
+     "label": "若狭の買い手に雇われ、米を買い集める",
+     "effects": [
+      {
+       "flag": "h_tt_oda"
+      },
+      {
+       "note": "因幡の米を買い集める買い手に雇われた。"
+      }
+     ],
+     "next": "s2oda"
+    },
+    {
+     "label": "鳥取城の蔵方に雇われる",
+     "effects": [
+      {
+       "flag": "h_tt_castle"
+      },
+      {
+       "note": "鳥取城の蔵方に雇われた。"
+      }
+     ],
+     "next": "s2castle"
+    }
+   ]
+  },
+  "s2oda": {
+   "at": {
+    "place": "tottori",
+    "building": "house"
+   },
+   "goal": "買い手の宿で、荷の行き先を知る",
+   "speaker": "kanbei",
+   "art": "backroom",
+   "text": [
+    "買い手の宿は、町はずれの寺だった。板間に銭の束が積まれ、算用をする者が五人も座っている。商人の宿ではない。",
+    "奥から足を引きずって出てきた男が、{player}を見た。{kanbei}である。「買うた米は、一粒も焚かぬ。播磨へ運んで積んでおく。……米は刀より安い。刀は人を一人ずつ斬るが、米は城を丸ごと斬る」",
+    "「お主は、在所の蔵を探せ。庄屋が隠しておる分まで、残らず買う」"
+   ],
+   "next": "s3"
+  },
+  "s2castle": {
+   "at": {
+    "place": "tottori",
+    "building": "office"
+   },
+   "goal": "{tottori}の城で蔵の帳面を見る",
+   "speaker": "bugyo",
+   "art": "court",
+   "text": [
+    "城の蔵は、思ったより軽かった。米俵の間に隙間がある。{bugyo}は帳面を繰りながら、落ち着かない様子だった。",
+    "「売った。たしかに売った。倍の値だぞ、売らぬ手があるか。新米が出れば、半値で買い戻せる」",
+    "「……だが、どうも買い手の顔ぶれが揃いすぎておる。若狭の船、但馬の商人、丹後の問屋。同じ日に、同じ値を言うてきた」"
+   ],
+   "next": "s3"
+  },
+  "s3": {
+   "at": {
+    "place": "tottori",
+    "building": "market"
+   },
+   "goal": "{tottori}の市で、買い手の帳面をたどる",
+   "speaker": "toiya",
+   "art": "trade",
+   "text": [
+    "{toiya}の店の奥で、{player}は三軒の帳面を並べて見せてもらった。買い手の名は違う。だが、荷の宛て先はどれも播磨の同じ浜である。手付けの銭は、同じ年の同じ鋳の銭だった。",
+    "「一人が、名を五つ使うておるのさ」{toiya}は低く言った。「この秋、因幡の米は一粒も在所に残らぬよ」"
+   ],
+   "choices": [
+    {
+     "label": "三軒の帳面を写し取る",
+     "check": {
+      "skill": "letters",
+      "dc": 28,
+      "win": "s3ledger",
+      "lose": "s3ng"
+     }
+    },
+    {
+     "label": "{toiya}に礼を払って写しをもらう（80）",
+     "if": {
+      "money": 80
+     },
+     "effects": [
+      {
+       "money": -80
+      }
+     ],
+     "next": "s3ledger"
+    },
+    {
+     "label": "見なかったことにする",
+     "next": "s3ng"
+    }
+   ]
+  },
+  "s3ledger": {
+   "text": [
+    "{player}は三軒の帳面を写し、宛て先と手付けの銭を突き合わせた。買い手は五人ではない。一人である。買い集めた米は、すでに因幡一国が一年に食う量を超えていた。",
+    "写しの末に、まだ買われていない在所の名を書き足した。鹿野、気多、青谷——海に近い村ほど、売るのが遅い。"
+   ],
+   "effects": [
+    {
+     "flag": "h_tt_ledger"
+    },
+    {
+     "xp": "trade",
+     "n": 3
+    },
+    {
+     "note": "米の買い手が一人であることを帳面から突き止め、まだ売っていない在所も書き出した。"
+    }
+   ],
+   "next": "s3to"
+  },
+  "s3ng": {
+   "text": [
+    "帳面は、その日のうちに蔵へしまわれた。「商いの話は、商いの外では喋らぬ」と{toiya}は言った。"
+   ],
+   "next": "s3to"
+  },
+  "s3to": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "flag": "h_tt_oda"
+     },
+     "next": "s4"
+    },
+    {
+     "next": "s5"
+    }
+   ]
+  },
+  "s4": {
+   "at": {
+    "place": "tottori",
+    "building": "house"
+   },
+   "goal": "買い手の宿で、買い集めの残りを談じる",
+   "speaker": "kanbei",
+   "art": "backroom",
+   "text": [
+    "囲みはもう近い。{kanbei}は算用の紙を睨んでいた。「城の蔵は空に近い。だが在所にはまだ残っておる。残った米が城に入れば、囲みは年を越す。年を越せば、毛利が出てくる」"
+   ],
+   "choices": [
+    {
+     "label": "言われた在所だけを回る",
+     "next": "s6"
+    },
+    {
+     "label": "帳面の写しを見せ、売り惜しむ在所に先回りして買い切る",
+     "if": {
+      "flag": "h_tt_ledger"
+     },
+     "turn": true,
+     "guide": "早く落ちれば、飢える月が短くなる",
+     "check": {
+      "skill": "trade",
+      "dc": 36,
+      "win": "s4buy",
+      "lose": "s4ng"
+     }
+    }
+   ]
+  },
+  "s4buy": {
+   "speaker": "kanbei",
+   "art": "trade",
+   "text": [
+    "{player}は海沿いの村を先に回った。売り惜しんでいる庄屋には、年貢の立て替えまで付けて買った。山の村には塩と鍋を持って行った。米でないもので米を買うのは、銭で買うより早い。",
+    "囲みが閉じたとき、因幡に残っていた米は、城の者が数えて半月分だった。",
+    "{kanbei}は紙を畳んだ。「これで、長く苦しませずに済む。……慈悲ではないぞ。早く落ちる城ほど、兵が減らぬというだけのことだ」"
+   ],
+   "effects": [
+    {
+     "flag": "h_tt_buy"
+    },
+    {
+     "fame": 6
+    },
+    {
+     "favor": 8
+    },
+    {
+     "money": 150
+    },
+    {
+     "rep": "oda",
+     "n": 10
+    },
+    {
+     "xp": "trade",
+     "n": 3
+    },
+    {
+     "note": "因幡の米を残らず買い切り、鳥取城の兵糧を半月分にした。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s4ng": {
+   "speaker": "kanbei",
+   "text": [
+    "「荷方の算用に用はない」{kanbei}は紙を巻いた。山と海の村には、まだ米が残ったまま秋が終わった。"
+   ],
+   "next": "s6"
+  },
+  "s5": {
+   "at": {
+    "place": "tottori",
+    "building": "office"
+   },
+   "goal": "{tottori}の城で、兵糧の手当てを談じる",
+   "speaker": "bugyo",
+   "art": "court",
+   "text": [
+    "{bugyo}の顔は土気色だった。「買い戻せぬ。どこにも売る米がない。国じゅうの米が、消えておる」",
+    "城には四千の兵と、逃げ込んできた在所の者が二千。蔵の底が見えていた。"
+   ],
+   "choices": [
+    {
+     "label": "城を出て、関わらずにおく",
+     "next": "s6"
+    },
+    {
+     "label": "帳面の写しを突きつけ、売り止めと賀露の浜からの買い入れを急がせる",
+     "if": {
+      "flag": "h_tt_ledger"
+     },
+     "turn": true,
+     "guide": "買い手が一人と知れれば、売るのをやめられる",
+     "check": {
+      "skill": "speech",
+      "dc": 34,
+      "win": "s5rice",
+      "lose": "s5ng"
+     }
+    },
+    {
+     "label": "夜の浜から小舟を出し、因幡の外から米を運び入れる",
+     "turn": true,
+     "guide": "米さえ入れば、城は春まで持つ",
+     "check": {
+      "skill": "stealth",
+      "dc": 38,
+      "win": "s5rice",
+      "lose": "s5ng"
+     }
+    }
+   ]
+  },
+  "s5rice": {
+   "speaker": "motoharu",
+   "art": "voyage",
+   "text": [
+    "{player}は賀露の浜から小舟を出し、但馬の浦づたいに西へ漕いだ。{motoharu}の陣に着いたとき、持ち込んだのは帳面の写し一枚である。",
+    "{motoharu}は写しを読み、しばらく黙った。「米で城を落とすか。……刀より厄介よ」",
+    "それから毎夜、米俵を積んだ小舟が浜に着いた。少しずつ、だが絶えずに。囲みが閉じるまでに、城の蔵には四月ぶんの米が戻っていた。"
+   ],
+   "effects": [
+    {
+     "flag": "h_tt_rice"
+    },
+    {
+     "fame": 7
+    },
+    {
+     "rep": "mori",
+     "n": 12
+    },
+    {
+     "rep": "oda",
+     "n": -8
+    },
+    {
+     "xp": "stealth",
+     "n": 3
+    },
+    {
+     "note": "賀露の浜から米を運び入れ、鳥取城の蔵を四月ぶんに戻した。"
+    }
+   ],
+   "next": "aftergo"
+  },
+  "s5ng": {
+   "text": [
+    "浜には、もう見張りの陣小屋が建っていた。小舟は沖で追われ、{player}は艪を捨てて岩陰に隠れた。朝、浜に戻ったときには、舟も米もなかった。"
+   ],
+   "effects": [
+    {
+     "hp": -10
+    }
+   ],
+   "next": "s6"
+  },
+  "s6": {
+   "at": {
+    "place": "tottori"
+   },
+   "goal": "{tottori}の城が囲まれるのを見る",
+   "wait": {
+    "days": 6
+   },
+   "speaker": "toiya",
+   "art": "war",
+   "text": [
+    "七月、山の上に柵が巡り、谷という谷が塞がれた。刀の音は一度もしない。{toiya}が店先で言った。「戦が始まったのに、誰も斬り合わぬ。……米を買う戦だ」"
+   ],
+   "next": "aftergo"
+  },
+  "aftergo": {
+   "at": {
+    "place": "tottori"
+   },
+   "goal": "鳥取の囲みの終わりを見届ける",
+   "wait": {
+    "settled": "tottori"
+   },
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "tt_buy"
+     },
+     "next": "buy"
+    },
+    {
+     "if": {
+      "branch": "tt_rice"
+     },
+     "next": "rice"
+    },
+    {
+     "next": "s7"
+    }
+   ]
+  },
+  "buy": {
+   "speaker": "kanbei",
+   "art": "war",
+   "text": [
+    "城は一月半で門を開いた。城将は腹を切り、城兵は助けられた。痩せてはいたが、歩いて山を下りられる者がほとんどだった。",
+    "{kanbei}は門の前に立って、下りてくる列を眺めていた。「四月囲めば、馬も人も食う。一月半なら、まだ人のままで出てこられる」",
+    "{player}は、自分が買い集めた米で早く落ちた城を見ていた。買い占めが人を救ったのか、追い詰めたのか、分からなかった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tt_buy"
+    },
+    {
+     "unflag": "h_tt_rice"
+    },
+    {
+     "unflag": "h_tt_ledger"
+    },
+    {
+     "unflag": "h_tt_oda"
+    },
+    {
+     "unflag": "h_tt_castle"
+    },
+    {
+     "fame": 8
+    },
+    {
+     "favor": 10
+    },
+    {
+     "money": 300
+    },
+    {
+     "rep": "oda",
+     "n": 10
+    },
+    {
+     "note": "米を買い切って鳥取城を一月半で落とさせ、城兵が人のまま山を下りた。"
+    }
+   ],
+   "end": "人のまま下りた者"
+  },
+  "rice": {
+   "speaker": "motoharu",
+   "art": "war",
+   "text": [
+    "囲みは冬を越した。城の煙は絶えず、山の柵の内で凍えたのは囲む側だった。年が明けて雪が解けるころ、播磨の陣に別の急ぎが入り、囲みは解かれた。",
+    "{motoharu}は{player}に盃を回した。「刀を合わせずに勝つ戦は、刀を合わせずに負けることもある。米を運ぶ舟が、矢より効いた」",
+    "因幡の米の値は、春になっても元に戻らなかった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tt_buy"
+    },
+    {
+     "unflag": "h_tt_rice"
+    },
+    {
+     "unflag": "h_tt_ledger"
+    },
+    {
+     "unflag": "h_tt_oda"
+    },
+    {
+     "unflag": "h_tt_castle"
+    },
+    {
+     "fame": 9
+    },
+    {
+     "money": 220
+    },
+    {
+     "rep": "mori",
+     "n": 12
+    },
+    {
+     "note": "鳥取城に米を入れ続け、囲みを冬で解かせた。"
+    }
+   ],
+   "end": "矢より効いた舟"
+  },
+  "s7": {
+   "at": {
+    "place": "tottori"
+   },
+   "goal": "鳥取の囲みの終わりを見届ける",
+   "wait": {
+    "fired": "tottori"
+   },
+   "speaker": "bugyo",
+   "art": "disaster",
+   "text": [
+    "四月目に、城から人が出てきた。歩ける者は少なく、担がれて下りる者が多かった。城の中のことは、聞いても誰も答えない。馬を食い、草を食い、それから——と言いかけて、口をつぐむ者ばかりだった。",
+    "城将は腹を切り、兵は助けられた。{bugyo}は門の外で座り込んだまま、差し出された粥を見て震えていた。「……食い方を、忘れた」"
+   ],
+   "choices": [
+    {
+     "label": "下りてきた者に、重湯を少しずつ飲ませる",
+     "check": {
+      "skill": "medicine",
+      "dc": 26,
+      "win": "end_gruel",
+      "lose": "end_gruel_ng"
+     }
+    },
+    {
+     "label": "買い集めた米の蔵を開けさせるよう掛け合う",
+     "if": {
+      "flag": "h_tt_oda"
+     },
+     "next": "end_open"
+    },
+    {
+     "label": "城から出た者の名を書き留めて回る",
+     "next": "end_names"
+    },
+    {
+     "label": "因幡を出て、米の値の戻らぬ国を離れる",
+     "next": "end_leave"
+    }
+   ]
+  },
+  "end_gruel": {
+   "text": [
+    "飢えた者に粥を腹いっぱい食わせると死ぬ。{player}は重湯を椀の底だけ、半刻ごとに配って回った。腹を立てる者もいたが、二日目には歩ける者が増えた。",
+    "{bugyo}は三日目に立ち上がり、何も言わずに西へ歩いていった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tt_buy"
+    },
+    {
+     "unflag": "h_tt_rice"
+    },
+    {
+     "unflag": "h_tt_ledger"
+    },
+    {
+     "unflag": "h_tt_oda"
+    },
+    {
+     "unflag": "h_tt_castle"
+    },
+    {
+     "fame": 5
+    },
+    {
+     "xp": "medicine",
+     "n": 3
+    },
+    {
+     "note": "鳥取城から下りた飢えた者に、重湯を少しずつ配った。"
+    }
+   ],
+   "end": "椀の底の重湯"
+  },
+  "end_gruel_ng": {
+   "text": [
+    "配った粥を、奪い合うようにして食った者が三人、その夜のうちに死んだ。飢えた腹に飯を入れてはならぬと、{player}は後で医者に教わった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tt_buy"
+    },
+    {
+     "unflag": "h_tt_rice"
+    },
+    {
+     "unflag": "h_tt_ledger"
+    },
+    {
+     "unflag": "h_tt_oda"
+    },
+    {
+     "unflag": "h_tt_castle"
+    },
+    {
+     "note": "鳥取城から下りた者に粥を配り、かえって死なせた。"
+    }
+   ],
+   "end": "食わせてはならぬ飯"
+  },
+  "end_open": {
+   "speaker": "kanbei",
+   "text": [
+    "{player}は播磨の浜に積まれた米の山を指して掛け合った。{kanbei}は少し考えて、三十俵だけ割かせた。「米で落とした城に、米を配る。……筋は通っておるな」"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tt_buy"
+    },
+    {
+     "unflag": "h_tt_rice"
+    },
+    {
+     "unflag": "h_tt_ledger"
+    },
+    {
+     "unflag": "h_tt_oda"
+    },
+    {
+     "unflag": "h_tt_castle"
+    },
+    {
+     "fame": 4
+    },
+    {
+     "favor": 5
+    },
+    {
+     "rep": "oda",
+     "n": 5
+    },
+    {
+     "note": "買い集めた米の一部を、飢えた城方に配らせた。"
+    }
+   ],
+   "end": "三十俵"
+  },
+  "end_names": {
+   "text": [
+    "{player}は門の外に座り、下りてくる者の名を一人ずつ書き留めた。半分は名乗れなかった。書き留めた紙は、後で寺に納められ、法要の名簿になった。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tt_buy"
+    },
+    {
+     "unflag": "h_tt_rice"
+    },
+    {
+     "unflag": "h_tt_ledger"
+    },
+    {
+     "unflag": "h_tt_oda"
+    },
+    {
+     "unflag": "h_tt_castle"
+    },
+    {
+     "fame": 3
+    },
+    {
+     "xp": "letters",
+     "n": 2
+    },
+    {
+     "note": "鳥取城から下りた者の名を書き留め、寺に納めた。"
+    }
+   ],
+   "end": "名乗れなかった者"
+  },
+  "end_leave": {
+   "text": [
+    "米の値は、囲みが解けても戻らなかった。在所の者は麦と稗で冬を越し、春に種籾がないと嘆いた。{player}は荷をまとめて因幡を出た。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tt_buy"
+    },
+    {
+     "unflag": "h_tt_rice"
+    },
+    {
+     "unflag": "h_tt_ledger"
+    },
+    {
+     "unflag": "h_tt_oda"
+    },
+    {
+     "unflag": "h_tt_castle"
+    },
+    {
+     "money": 100
+    },
+    {
+     "note": "米の値が戻らぬまま、因幡を出た。"
+    }
+   ],
+   "end": "種籾のない春"
+  },
+  "late": {
+   "text": [],
+   "goto": [
+    {
+     "if": {
+      "branch": "tt_buy"
+     },
+     "next": "buy"
+    },
+    {
+     "if": {
+      "branch": "tt_rice"
+     },
+     "next": "rice"
+    },
+    {
+     "next": "late_rec"
+    }
+   ]
+  },
+  "late_rec": {
+   "text": [
+    "旅の途中で噂を聞いた。因幡の鳥取城が、四月の囲みの末に開いたという。刀を合わせずに、米を買い占めて落としたのだと。",
+    "「城の中のことは、出てきた者が誰も喋らぬそうだ」と、旅籠の主は声を落とした。"
+   ],
+   "effects": [
+    {
+     "unflag": "h_tt_buy"
+    },
+    {
+     "unflag": "h_tt_rice"
+    },
+    {
+     "unflag": "h_tt_ledger"
+    },
+    {
+     "unflag": "h_tt_oda"
+    },
+    {
+     "unflag": "h_tt_castle"
+    },
+    {
+     "note": "鳥取城が米の買い占めで落ちたと聞いた。"
+    }
+   ],
+   "end": "間に合わなかった"
+  }
+ },
+ "branches": [
+  {
+   "id": "tt_buy",
+   "event": "tottori",
+   "order": 2,
+   "why": "主人公が因幡の米を残らず買い切った",
+   "when": {
+    "flag": "h_tt_buy"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "鳥取の渇え殺し。因幡の米は在所の一粒まで買い占められ、鳥取城は一月半で開城した。城将は腹を切ったが、城兵は歩いて山を下りた。",
+    "do": [
+     [
+      "cede",
+      "*",
+      "oda",
+      [
+       "tottori"
+      ]
+     ],
+     [
+      "add",
+      "oda",
+      "prestige",
+      8
+     ]
+    ],
+    "imp": 2,
+    "at": "tottori"
+   }
+  },
+  {
+   "id": "tt_rice",
+   "event": "tottori",
+   "order": 1,
+   "why": "主人公が賀露の浜から鳥取城に米を運び入れた",
+   "when": {
+    "flag": "h_tt_rice"
+   },
+   "then": "replace",
+   "alt": {
+    "ja": "鳥取城の囲み。買い占めで空になった城の蔵に、賀露の浜から米が運び込まれ、城は冬を越した。{n_oda}は囲みを解いて播磨へ退いた。",
+    "do": [
+     [
+      "add",
+      "mori",
+      "prestige",
+      10
+     ],
+     [
+      "add",
+      "oda",
+      "prestige",
+      -8
+     ]
+    ],
+    "imp": 2,
+    "at": "tottori"
+   }
+  }
+ ]
+}
